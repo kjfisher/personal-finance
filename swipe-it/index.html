@@ -108,4 +108,5 @@ function end(){clearInterval(timer);time=0;$("game").hidden=true;$("end").hidden
    ${m.length?`<div class="label">Review these</div><ul>${m.map(x=>`<li><b>${x[0]}</b> → ${x[1]==="L"?deck.L:deck.R}. ${x[2]}</li>`).join("")}</ul>`:`<div class="note ok">No misses. Amazing!</div>`}
    <div class="row"><button class="btn primary" id="again">Play again</button><button class="btn" id="menuB">Pick another deck</button></div>`;
   $("again").onclick=()=>start(deck.k);$("menuB").onclick=()=>{$("end").hidden=true;$("menu").hidden=false;};}
-</script></body></html>
+</script><script src="/fm-home.js" defer></script>
+</body></html>

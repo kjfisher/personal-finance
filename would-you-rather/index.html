@@ -99,4 +99,5 @@ $("reveal").onclick=()=>{const q=list[i];if(q[3]==="A")$("A").classList.add("win
   $("ans").hidden=false;$("ans").innerHTML=`<div class="label">${q[3]==="It depends"?"It depends!":"The math says "+q[3]}</div><h2 style="font-size:clamp(20px,2.6vw,28px)">${q[4]}</h2>`;
   $("reveal").hidden=true;$("nextB").hidden=false;$("nextB").textContent=i<list.length-1?"Next question →":"Finish";};
 $("nextB").onclick=()=>{i++;if(i>=list.length){FMP.stamp("would-you-rather",list.length);$("play").hidden=true;$("intro").hidden=false;return;}show();};
-</script></body></html>
+</script><script src="/fm-home.js" defer></script>
+</body></html>
