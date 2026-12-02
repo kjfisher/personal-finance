@@ -1,381 +1,636 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="/fm-nav.css"></head><body><nav class="snav" aria-label="Course menu"><a class="skip" href="#fm-content">Skip to content</a><ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/start/">Start Here</a></li><li><a href="/readings/">Readings</a></li><li><a href="/cases/">Case Studies</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/review/">Final Review</a></li><li><a href="/careers/">Careers</a></li><li><a href="/resources/">Resources</a></li></ul></nav><span id="fm-content" tabindex="-1"></span>
-<title>Personal Finance · Future Millionaires Arcade</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How to Study Like a Pro</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: arcade hub. Navy hero with a ticker of real finance numbers; filter chips; shelves of game "cartridges" (on your own / with a partner / class games); a coming-soon shelf. */
-:root {
-  --bg:#F2F4F1; --surface:#FFFFFF; --ink:#14213D; --muted:#5A6478; --line:#D3D9D0;
-  --hero:#14213D; --hero-ink:#F3F5F8; --gold:#E0A800; --gold-ink:#14213D;
-  --money:#0F8B6C; --money-ink:#FFFFFF;
-  --t1:#1F6F54; --t2:#2F5FB8; --t3:#B8572F; --t4:#6B4FB0; --t5:#1E2B45; --t6:#9A6B00; --t7:#7A2E52; --t8:#2C7A8C; --t9:#4D5B2A; --t10:#7A2E1C; --t11:#2E6B5E; --t12:#3F2E73; --t13:#8C5A12; --t14:#1F5577; --t15:#0F6E54; --t16:#1A4664; --t17:#5E3A6E; --t18:#5B3FA6; --t19:#B23A26; --t20:#7A4A1A; --u5:#9C3420; --u6:#2E5E3A; --u7:#1D4E89; --u8:#6B2E5E; --u9:#3E4A1E; --u10:#8C5A12; --fin:#14213D; --u0:#2F7D46; --cs:#8C3B5E;
-  --display:"Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
-  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+/* Layout: a single study "ledger" column; six habit cards up top, then one practice station per habit, in handout order. */
+:root{
+  --bg:#f3f6f4; --surface:#ffffff; --sunk:#e7eeea; --line:#cfdbd4;
+  --ink:#14261f; --muted:#4f625a;
+  --accent:#0f6b4f; --accent-ink:#ffffff; --accent-soft:#d5ece2;
+  --gold:#b7791f; --gold-soft:#fbf0d9;
+  --needs:#0f6b4f; --wants:#c2611a; --save:#2f5fb3; --left:#a9b8b1;
+  --good:#1d7a45; --bad:#b3261e;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --r:12px;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg:#0B111D; --surface:#151E33; --ink:#E8EDF5; --muted:#97A3B9; --line:#26334F;
-  --hero:#101A30; --hero-ink:#F3F5F8; --gold:#F5C542; --money:#3CCB9F; --money-ink:#06261D; color-scheme:dark } }
-:root[data-theme="dark"] {
-  --bg:#0B111D; --surface:#151E33; --ink:#E8EDF5; --muted:#97A3B9; --line:#26334F;
-  --hero:#101A30; --hero-ink:#F3F5F8; --gold:#F5C542; --money:#3CCB9F; --money-ink:#06261D; color-scheme:dark }
-* { box-sizing:border-box; }
-[hidden] { display:none !important; }
-body { background:var(--bg); color:var(--ink); font-family:var(--body); font-size:17px; margin:0; }
-.inner { max-width:1180px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
-.hero { background:var(--hero); color:var(--hero-ink); }
-.hero .inner { padding-block:clamp(28px, 5vw, 56px) clamp(22px, 4vw, 40px); display:grid; gap:14px; }
-.eyebrow { font-family:var(--mono); font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); }
-.hero h1 { font-family:var(--display); font-weight:800; font-size:clamp(38px, 7vw, 84px); line-height:.95; margin:0; letter-spacing:-.015em; text-wrap:balance; }
-.hero h1 .tag { color:var(--gold); }
-.agenda-btn { justify-self:start; display:grid; grid-template-columns:auto auto; column-gap:12px; align-items:baseline; text-decoration:none; background:var(--gold); color:var(--gold-ink); border-radius:14px; padding:12px 18px; max-width:100%; }
-.agenda-btn .lbl { grid-column:1 / -1; font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; opacity:.8; }
-.agenda-btn b { font-family:var(--display); font-size:24px; }
-.agenda-btn .go { font-size:15px; font-weight:600; }
-.agenda-btn:hover { filter:brightness(1.05); }
-.agenda-btn:focus-visible { outline:3px solid var(--hero-ink); outline-offset:3px; }
-@media (max-width:480px){ .agenda-btn { grid-template-columns:1fr; } }
-.hero-links{display:flex;flex-wrap:wrap;gap:8px}.hero-links a{color:var(--hero-ink);text-decoration:none;border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:10px;font-weight:700}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#14213D;font-weight:700;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transition:all .3s;z-index:50;max-width:calc(100% - 32px);text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.played{font-size:13px;font-weight:700;color:var(--money)}
-.hero p { margin:0; max-width:60ch; font-size:clamp(17px, 1.8vw, 21px); line-height:1.45; opacity:.9; }
-.ticker { margin-top:10px; border-top:1px solid rgba(255,255,255,.15); padding-top:12px; display:flex; flex-wrap:wrap; gap:8px 22px; font-family:var(--mono); font-size:14px; }
-.ticker span b { color:var(--gold); font-weight:600; }
-main .inner { padding-block:24px 48px; display:grid; gap:30px; }
-.filters { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-.filters .lbl { color:var(--muted); font-weight:700; margin-right:4px; }
-.chip { font:inherit; font-weight:700; padding:8px 16px; border-radius:999px; border:2px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; }
-.chip[aria-pressed="true"] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
-.chip:focus-visible, a:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
-.shelf { display:grid; gap:14px; }
-.shelf-h { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 16px; border-bottom:2px solid var(--ink); padding-bottom:8px; }
-.shelf-h h2 { font-family:var(--display); font-weight:800; font-size:clamp(26px, 3vw, 36px); margin:0; }
-.shelf-h p { margin:0; color:var(--muted); }
-.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:16px; }
-.card { background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:grid; grid-template-rows:auto 1fr; min-width:0; transition:transform .15s, box-shadow .15s; }
-.card:hover { transform:translateY(-3px); box-shadow:0 10px 24px rgba(20,33,61,.14); }
-.cart { color:#fff; padding:16px 18px 14px; position:relative; min-height:118px; display:grid; align-content:space-between; }
-.cart .big { font-family:var(--display); font-weight:800; font-size:clamp(34px, 3.4vw, 44px); line-height:1; letter-spacing:-.01em; overflow-wrap:anywhere; }
-.cart .unit { font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; opacity:.85; }
-.cart .new { position:absolute; right:14px; bottom:14px; background:var(--gold); color:#14213D; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.1em; padding:2px 8px; border-radius:99px; }
-.cart::after { content:""; position:absolute; right:14px; top:14px; width:34px; height:10px; border-radius:3px; background:repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 3px, transparent 3px 6px); }
-.body { padding:16px 18px 18px; display:grid; gap:10px; align-content:start; }
-.body h3 { font-family:var(--display); font-weight:800; font-size:23px; margin:0; line-height:1.1; }
-.body p { margin:0; line-height:1.45; color:var(--ink); }
-.meta { display:flex; flex-wrap:wrap; gap:6px; }
-.meta span { font-size:13px; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
-.play { justify-self:start; margin-top:4px; display:inline-flex; align-items:center; gap:8px; font-weight:700; text-decoration:none; padding:10px 18px; border-radius:10px; background:var(--money); color:var(--money-ink); }
-.play:hover { filter:brightness(1.08); }
-.play.alt { background:transparent; color:var(--ink); border:2px solid var(--ink); }
-.blooket { display:grid; gap:6px; }
-.blooket .code { font-family:var(--mono); font-size:14px; color:var(--muted); }
-.soon { border:2px dashed var(--line); border-radius:16px; padding:18px; display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; justify-content:space-between; }
-.soon b { font-family:var(--display); font-size:22px; }
-.tips { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; }
-.tip { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; }
-.tip .n { font-family:var(--mono); color:var(--money); font-weight:600; font-size:14px; letter-spacing:.08em; }
-.tip p { margin:6px 0 0; line-height:1.45; }
-footer { color:var(--muted); font-size:14px; text-align:center; padding-block:0 30px; }
-.empty { color:var(--muted); }
-.today { background:var(--surface); border:1px solid var(--line); border-left:8px solid var(--gold); border-radius:16px; padding:16px 18px; margin:0 0 22px; display:grid; gap:8px; }
-.today .top { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; }
-.today .when { font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
-.today h2 { margin:0; font-family:"Bricolage Grotesque","Arial Black",sans-serif; font-weight:800; font-size:clamp(22px,3vw,30px); line-height:1.1; }
-.today .tgt { margin:0; font-size:17px; }
-.today .blk { display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:3px; margin-left:auto; }
-.today .blk button { border:0; background:transparent; font:700 13px "Atkinson Hyperlegible",sans-serif; color:var(--ink); padding:6px 12px; border-radius:999px; cursor:pointer; }
-.today .blk button[aria-pressed="true"] { background:var(--gold); color:var(--gold-ink); }
-.today .acts { display:flex; flex-wrap:wrap; gap:8px; }
-.today .acts a { text-decoration:none; font-weight:700; border-radius:12px; padding:9px 14px; border:1px solid var(--line); color:var(--ink); background:var(--bg); }
-.today .acts a.g { background:var(--money); color:var(--money-ink); border-color:var(--money); }
-.filter-note { margin:-6px 0 18px; padding:10px 14px; border-radius:12px; background:var(--surface); border:2px solid var(--gold); font-size:16px; }
-.filter-note button { font:inherit; font-weight:700; color:var(--ink); background:var(--gold); border:0; border-radius:999px; padding:6px 14px; margin-left:6px; cursor:pointer; }
-@media (prefers-reduced-motion: reduce) { .card { transition:none; } .card:hover { transform:none; } }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1714; --surface:#16211d; --sunk:#1d2b26; --line:#2c3d36;
+  --ink:#e6efea; --muted:#a2b5ad;
+  --accent:#4fc69b; --accent-ink:#0b1a14; --accent-soft:#1c3a2f;
+  --gold:#e5b15a; --gold-soft:#2f2717;
+  --needs:#4fc69b; --wants:#f0955a; --save:#7ea6f0; --left:#4a5c55;
+  --good:#5fd08f; --bad:#ff8a80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1714; --surface:#16211d; --sunk:#1d2b26; --line:#2c3d36;
+  --ink:#e6efea; --muted:#a2b5ad;
+  --accent:#4fc69b; --accent-ink:#0b1a14; --accent-soft:#1c3a2f;
+  --gold:#e5b15a; --gold-soft:#2f2717;
+  --needs:#4fc69b; --wants:#f0955a; --save:#7ea6f0; --left:#4a5c55;
+  --good:#5fd08f; --bad:#ff8a80; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.6vw,2rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.btn{border:0;border-radius:999px;padding:.6rem 1.1rem;font-weight:600;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.num{font-variant-numeric:tabular-nums}
+
+/* Hero */
+header.hero{padding-block:2.5rem 1.5rem;display:grid;gap:1rem}
+.hero .lede{font-size:1.15rem;max-width:62ch}
+.hero .lede b{background:var(--gold-soft);padding:0 .2em;border-radius:4px}
+.rule{display:flex;gap:.9rem;align-items:flex-start;background:var(--gold-soft);border-left:4px solid var(--gold);padding:.9rem 1.1rem;border-radius:0 var(--r) var(--r) 0;max-width:68ch}
+.rule strong{color:var(--gold);white-space:nowrap}
+
+/* Jump nav */
+nav.jump{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:.6rem;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.jump a{display:inline-block;margin-right:.35rem;padding:.35rem .8rem;border-radius:999px;color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:600;background:var(--sunk)}
+nav.jump a:hover{background:var(--accent-soft)}
+nav.jump a span{color:var(--accent);margin-right:.3rem}
+
+section{padding-top:2.75rem;scroll-margin-top:64px}
+.sec-head{display:grid;gap:.35rem;margin-bottom:1.2rem}
+.sec-head p{max-width:65ch}
+
+/* Habit cards */
+.habits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+@media (max-width:820px){.habits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.habits{grid-template-columns:1fr}}
+.habit{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column}
+.habit > button{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:.75rem;align-items:center;padding:1rem 1.1rem}
+.habit > button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:var(--r)}
+.habit .n{font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--accent);width:1.4em}
+.habit .t{font-weight:700;font-size:1.05rem}
+.habit .t small{display:block;font-weight:400;color:var(--muted);font-size:.88rem}
+.habit .chev{transition:transform .2s;color:var(--muted)}
+.habit[data-open="true"] .chev{transform:rotate(180deg)}
+.habit[data-open="true"]{border-color:var(--accent)}
+.habit .more{padding:0 1.1rem 1.1rem;display:grid;gap:.7rem;font-size:.95rem}
+.habit .more dt{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.habit .more dd{margin:.15rem 0 0}
+.habit .more a{color:var(--accent);font-weight:600}
+.expand-all{margin-top:.8rem}
+
+/* Panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.25rem}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+
+/* Flashcards */
+.card-stage{perspective:1200px}
+.flash{all:unset;display:block;width:100%;cursor:pointer;min-height:220px;position:relative;transform-style:preserve-3d;transition:transform .45s}
+.flash.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);display:grid;place-items:center;text-align:center;padding:1.5rem;border:1.5px solid var(--line);background:var(--surface)}
+.face.front{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.5vw,2.3rem)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft);font-size:1.05rem}
+.face .hint{position:absolute;bottom:.7rem;left:0;right:0;font-family:var(--body);font-size:.8rem;font-weight:500;color:var(--muted)}
+.flash:focus-visible .face{outline:3px solid var(--accent)}
+.fc-bar{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}
+.progress{height:8px;background:var(--sunk);border-radius:99px;overflow:hidden;margin-top:.8rem}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
+
+/* Mix it up */
+.problem{font-size:1.1rem;font-weight:500;min-height:3.5em}
+.choices{display:flex;flex-wrap:wrap;gap:.5rem}
+.choice{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:.55rem .9rem;cursor:pointer;font-weight:600;text-align:left}
+.choice small{display:block;font-weight:400;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem}
+.choice.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.choice.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.step{display:grid;gap:.6rem;padding-top:1rem;margin-top:1rem;border-top:1px dashed var(--line)}
+.money{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);max-width:220px}
+.money span{padding:0 .2rem 0 .7rem;color:var(--muted)}
+.money input{border:0;background:transparent;padding:.55rem .6rem .55rem .1rem;width:100%;outline:none}
+.money:focus-within{border-color:var(--accent)}
+.feedback{font-weight:600}
+.feedback.ok{color:var(--good)} .feedback.no{color:var(--bad)}
+.score{font-family:var(--display);font-weight:800;font-size:1.3rem}
+
+/* Ask why */
+.why{display:grid;gap:.7rem}
+textarea{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:10px;padding:.7rem .8rem;background:var(--bg);resize:vertical}
+textarea:focus{border-color:var(--accent);outline:none}
+.starters{display:flex;flex-wrap:wrap;gap:.4rem}
+.starter{border:1px dashed var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:.25rem .7rem;font-size:.85rem;cursor:pointer;font-weight:600}
+.reveal{background:var(--sunk);border-radius:10px;padding:.9rem 1rem;font-size:.95rem}
+.mini{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:.5rem}
+.mini th,.mini td{padding:.35rem .4rem;border-bottom:1px solid var(--line);text-align:right}
+.mini th:first-child,.mini td:first-child{text-align:left}
+
+/* Budget */
+.bud-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+@media (max-width:760px){.bud-grid{grid-template-columns:1fr}}
+.paybox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+@media (max-width:440px){.paybox{grid-template-columns:1fr 1fr}}
+.paybox label{font-size:.8rem;color:var(--muted);font-weight:600;display:grid;gap:.25rem}
+.paybox input{border:1.5px solid var(--line);border-radius:8px;padding:.45rem .55rem;background:var(--bg);width:100%}
+.payline{display:flex;justify-content:space-between;gap:.5rem;padding:.35rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.payline b{font-size:1.05rem}
+.group{margin-top:1rem}
+.group h3{display:flex;align-items:center;gap:.5rem;font-family:var(--body);font-weight:700;font-size:1rem}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:.5rem;align-items:center;padding:.25rem 0}
+.item input[type=text]{border:0;border-bottom:1px dashed var(--line);background:transparent;padding:.25rem 0;width:100%}
+.item .money{max-width:none}
+.item .money input{padding:.35rem .5rem .35rem .1rem}
+.pie-wrap{display:grid;gap:.8rem;justify-items:center;position:sticky;top:80px}
+.legend{width:100%;display:grid;gap:.35rem}
+.legend div{display:grid;grid-template-columns:auto 1fr auto auto;gap:.6rem;align-items:center;font-size:.92rem}
+.legend .tgt{color:var(--muted);font-size:.8rem}
+.verdict{font-size:.92rem;background:var(--sunk);border-radius:10px;padding:.7rem .9rem;width:100%}
+.verdict.over{background:color-mix(in srgb,var(--bad) 14%,var(--surface))}
+
+/* Space it out */
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-top:.8rem}
+@media (max-width:520px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.day{background:var(--sunk);border-radius:10px;padding:.7rem .8rem;font-size:.9rem}
+.day b{display:block;font-size:1rem}
+.day.test{background:var(--gold-soft)}
+.day.test b{color:var(--gold)}
+.check{display:grid;gap:.5rem;margin-top:.4rem}
+.check label{display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:start;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:var(--surface)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin-top:2px}
+.check label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.check a{color:var(--accent);font-weight:600}
+input[type=date]{border:1.5px solid var(--line);border-radius:8px;padding:.45rem .6rem;background:var(--bg)}
+
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+</head>
+<body>
 
-<header class="hero"><div class="inner">
-  <div class="eyebrow">Personal Finance · D214 · Semester 2</div>
-  <h1>Future Millionaires <span class="tag">Arcade</span></h1>
-  <p>Practice the money skills from class, from compounding and paychecks to budgets, taxes, banking, credit, cars, housing, insurance and investing. Pick a game on your iPad, challenge a partner, and walk into the quiz ready.</p>
-  <a class="agenda-btn" href="/daily-agenda/" target="_blank" rel="noopener"><span class="lbl">Today in class</span><b>Daily Agenda</b><span class="go">Learning target, plan &amp; today's games ↗</span></a>
-  <div class="hero-links"><a href="/passport/">🛂 My Millionaire Passport</a><a href="/resources/">📚 Unit resources</a><a href="/warm-ups/">Warm-ups</a><a href="/exit-tickets/">Exit tickets</a></div>
-  <div class="ticker" aria-label="Numbers to know">
-    <span>FICA <b>7.65%</b></span><span>FICO range <b>300–850</b></span><span>Payment history <b>35%</b></span><span>Utilization goal <b>≤ 30%</b></span><span>FDIC insured <b>$250,000</b></span><span>Free reports <b>annualcreditreport.com</b></span>
+<div class="wrap">
+<header class="hero">
+  <span class="eyebrow">Personal Finance · Study skills</span>
+  <h1>How to Study Like a Pro</h1>
+  <p class="lede">Strong students are not just “smart.” They use study habits that anyone can learn. Rereading notes and highlighting <b>feel</b> like studying, but they barely help your memory. The six habits below do, and you can practice every one of them on this page.</p>
+  <div class="rule"><strong>Rule of thumb</strong><p>If studying feels easy, you are probably not learning much. A little struggle means your brain is working.</p></div>
+</header>
+
+<nav class="jump" aria-label="Jump to a section">
+  <a href="#habits">The 6 habits</a>
+  <a href="#quiz"><span>1</span>Flashcards</a>
+  <a href="#space"><span>2</span>Study plan</a>
+  <a href="#mix"><span>3</span>Mixed practice</a>
+  <a href="#why"><span>4</span>Ask why</a>
+  <a href="#budget"><span>5–6</span>Budget builder</a>
+  <a href="#question"><span>?</span>Ask your teacher</a>
+</nav>
+
+<section id="habits">
+  <div class="sec-head">
+    <span class="eyebrow">The six habits</span>
+    <h2>Tap a habit to see how to use it</h2>
   </div>
-</div></header>
+  <div class="habits" id="habitGrid"></div>
+  <div class="row expand-all"><button class="btn ghost" id="toggleAll" type="button">Open all six</button></div>
+</section>
 
-<main><div class="inner">
-  <section class="today" id="today" aria-label="Today in class"></section>
-  <div class="filters" role="group" aria-label="Filter games">
-    <span class="lbl">Show:</span>
-    <button class="chip" data-f="all" aria-pressed="true">All games</button>
-    <button class="chip" data-f="u1" aria-pressed="false">Unit 1: Compounding</button><button class="chip" data-f="u2" aria-pressed="false">Unit 2: Your Paycheck</button><button class="chip" data-f="u3" aria-pressed="false">Unit 3: Budgeting</button><button class="chip" data-f="u4" aria-pressed="false">Unit 4: Taxes</button><button class="chip" data-f="u5" aria-pressed="false">Unit 5: Banking</button><button class="chip" data-f="mid" aria-pressed="false">Midterm</button><button class="chip" data-f="u6" aria-pressed="false">Unit 6: Credit</button><button class="chip" data-f="u7" aria-pressed="false">Unit 7: Big Purchases</button><button class="chip" data-f="u8" aria-pressed="false">Unit 8: Insurance</button><button class="chip" data-f="u9" aria-pressed="false">Unit 9: Investing, Retirement &amp; Estate Planning</button><button class="chip" data-f="u10" aria-pressed="false">Unit 10: Final Case Study</button><button class="chip" data-f="fin" aria-pressed="false">Final Exam</button><button class="chip" data-f="cs" aria-pressed="false">Case Studies</button>
+<!-- 1 QUIZ YOURSELF -->
+<section id="quiz">
+  <div class="sec-head">
+    <span class="tag">Habit 1 · Quiz yourself</span>
+    <h2>Flashcards</h2>
+    <p class="muted">Read the word. Say the meaning out loud <em>before</em> you flip. Then be honest: did you know it?</p>
   </div>
-  <p class="filter-note" id="filterNote" role="status" hidden></p>
-
-  <section class="shelf" aria-labelledby="solo-h">
-    <div class="shelf-h"><h2 id="solo-h">Play on your own</h2><p>Grab your iPad. These work anytime, in class or at home.</p></div>
-    <div class="grid" id="solo"></div>
-  </section>
-
-  <section class="shelf" aria-labelledby="partner-h">
-    <div class="shelf-h"><h2 id="partner-h">Play with a partner</h2><p>One iPad, two players. Sit across from each other or side by side.</p></div>
-    <div class="grid" id="partner"></div>
-  </section>
-
-  <section class="shelf" aria-labelledby="class-h">
-    <div class="shelf-h"><h2 id="class-h">Class games</h2><p>We play these together on the board. Open them again to review.</p></div>
-    <div class="grid" id="class"></div>
-  </section>
-
-  <section class="shelf" aria-labelledby="tips-h">
-    <div class="shelf-h"><h2 id="tips-h">How to study with these games</h2></div>
-    <div class="tips">
-      <div class="tip"><div class="n">BEFORE</div><p>Open your guided notes. Find the topic you feel least sure about.</p></div>
-      <div class="tip"><div class="n">DURING</div><p>When you miss one, read the explanation and write the right answer in your notes.</p></div>
-      <div class="tip"><div class="n">AFTER</div><p>Play the same game again tomorrow. Try to beat your score or your time.</p></div>
+  <div class="panel">
+    <div class="row" style="justify-content:space-between">
+      <label class="row" for="deckSel" style="gap:.5rem"><span class="muted" style="font-size:.9rem;font-weight:600">Deck</span>
+        <select id="deckSel" style="border:1.5px solid var(--line);border-radius:8px;padding:.4rem .6rem;background:var(--bg)">
+          <option value="all">All units 1–3</option>
+          <option value="pay">Your paycheck</option>
+          <option value="int">Interest &amp; compounding</option>
+          <option value="bud">Budgeting</option>
+        </select></label>
+      <span class="muted num" id="fcCount" style="font-size:.9rem"></span>
     </div>
-  </section>
+    <div class="progress"><i id="fcProg" style="width:0"></i></div>
+    <div class="card-stage" style="margin-top:1rem">
+      <button class="flash" id="flash" type="button" aria-live="polite">
+        <div class="face front"><span id="fcFront"></span><span class="hint">Tap or press Space to flip</span></div>
+        <div class="face back"><span id="fcBack"></span></div>
+      </button>
+    </div>
+    <div class="fc-bar">
+      <button class="btn ghost" type="button" id="fcShuffle">Shuffle</button>
+      <div class="row">
+        <button class="btn ghost" type="button" id="fcNo" disabled>Not yet</button>
+        <button class="btn" type="button" id="fcYes" disabled>I knew it</button>
+      </div>
+    </div>
+    <p class="muted" id="fcDone" hidden style="margin-top:.8rem"></p>
+  </div>
+</section>
 
-  <div class="soon"><div><b>More games coming</b><div class="empty">New games are added with every unit.</div></div><span class="meta"><span id="newList"></span></span></div>
-</div></main>
-<footer>Personal Finance - Future Millionaires Arcade</footer>
+<!-- 2 SPACE IT OUT -->
+<section id="space">
+  <div class="sec-head">
+    <span class="tag">Habit 2 · Space it out</span>
+    <h2>My study plan before the next test</h2>
+    <p class="muted">10 minutes on 3 different days beats 30 minutes the night before. Pick your test date and get your three study days.</p>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <label for="testDate" style="font-weight:600">My next quiz or test is on</label>
+      <div class="row" style="margin-top:.5rem"><input type="date" id="testDate"></div>
+      <div class="days" id="days"></div>
+      <p class="muted" style="font-size:.85rem;margin-top:.7rem">Each study day: 10 minutes. Flashcards first, then 3 mixed problems.</p>
+    </div>
+    <div class="panel">
+      <h3>Checklist</h3>
+      <div class="check" id="checklist">
+        <label><input type="checkbox" id="c1"><span>I made 10 flashcards with the word on the front and the meaning on the back. <a href="#quiz">Practice with these</a></span></label>
+        <label><input type="checkbox" id="c2"><span>I quizzed myself on 3 different days.</span></label>
+        <label><input type="checkbox" id="c3"><span>I explained one idea out loud to a friend or family member. <a href="#why">Try a “why?” question</a></span></label>
+        <label><input type="checkbox" id="c4"><span>I drew one picture or chart of an idea. <a href="#budget">Build a budget pie</a></span></label>
+        <label><input type="checkbox" id="c5"><span>I wrote down 1 question to ask my teacher. <a href="#question">Write it here</a></span></label>
+      </div>
+      <p class="muted num" id="checkCount" style="font-size:.85rem;margin-top:.6rem"></p>
+      <p class="muted" style="font-size:.8rem;margin-top:.2rem">Your checks are saved on this device only.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 MIX IT UP -->
+<section id="mix">
+  <div class="sec-head">
+    <span class="tag">Habit 3 · Mix it up</span>
+    <h2>Mixed practice</h2>
+    <p class="muted">Budgeting, simple interest and compound interest, all shuffled together. First decide which tool you need. Then solve it.</p>
+  </div>
+  <div class="panel">
+    <div class="row" style="justify-content:space-between">
+      <span class="eyebrow num" id="mixNum">Problem 1</span>
+      <span class="score num" id="mixScore">0 / 0</span>
+    </div>
+    <p class="problem" id="mixQ" style="margin-top:.6rem"></p>
+    <div class="step">
+      <p style="font-weight:600">Step 1. Which do I need?</p>
+      <div class="choices" id="mixChoices"></div>
+      <p class="feedback" id="mixF1" aria-live="polite"></p>
+    </div>
+    <div class="step" id="mixStep2" hidden>
+      <p style="font-weight:600" id="mixAsk">Step 2. Solve it. Round to the nearest cent.</p>
+      <form class="row" id="mixForm">
+        <div class="money"><span>$</span><input id="mixAns" inputmode="decimal" autocomplete="off" aria-label="Your answer in dollars"></div>
+        <button class="btn" type="submit">Check</button>
+      </form>
+      <p class="feedback" id="mixF2" aria-live="polite"></p>
+      <div class="reveal" id="mixWork" hidden></div>
+    </div>
+    <div class="row" style="margin-top:1rem"><button class="btn ghost" type="button" id="mixNext">Next problem →</button></div>
+  </div>
+</section>
+
+<!-- 4 ASK WHY -->
+<section id="why">
+  <div class="sec-head">
+    <span class="tag">Habit 4 · Ask “why?”</span>
+    <h2>Explain it, then check</h2>
+    <p class="muted">Write your explanation first. Use a sentence starter if you get stuck. Then open the numbers and see if they back you up.</p>
+  </div>
+  <div class="grid2">
+    <div class="panel why">
+      <h3>Why does paying only the minimum on a credit card cost so much?</h3>
+      <div class="starters" data-for="why1"></div>
+      <textarea id="why1" aria-label="Your explanation for the credit card question" placeholder="This matters because…"></textarea>
+      <button class="btn ghost" type="button" data-reveal="r1">Show me the numbers</button>
+      <div class="reveal" id="r1" hidden>
+        <p>A $1,000 balance at 24% APR (2% interest every month):</p>
+        <table class="mini num"><thead><tr><th>Pay each month</th><th>Time to pay off</th><th>Total you pay</th></tr></thead>
+        <tbody><tr><td>$25</td><td>82 months (almost 7 years)</td><td>$2,032</td></tr>
+        <tr><td>$100</td><td>12 months</td><td>$1,127</td></tr></tbody></table>
+        <p style="margin-top:.6rem">With small payments, most of each payment goes to interest, so the balance barely moves. Interest keeps charging on what is left.</p>
+      </div>
+    </div>
+    <div class="panel why">
+      <h3>Why does starting to save early matter?</h3>
+      <div class="starters" data-for="why2"></div>
+      <textarea id="why2" aria-label="Your explanation for the saving early question" placeholder="A real example is…"></textarea>
+      <button class="btn ghost" type="button" data-reveal="r2">Show me the numbers</button>
+      <div class="reveal" id="r2" hidden>
+        <p>Saving $100 a month until age 65, earning 7% a year:</p>
+        <table class="mini num"><thead><tr><th>Start at</th><th>You put in</th><th>You end with</th></tr></thead>
+        <tbody><tr><td>Age 18</td><td>$56,400</td><td>about $438,600</td></tr>
+        <tr><td>Age 28</td><td>$44,400</td><td>about $209,700</td></tr></tbody></table>
+        <p style="margin-top:.6rem">Starting 10 years later means putting in only $12,000 less, but ending with less than half. Those early dollars have more years to compound.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 + 6 REAL EXAMPLE + DRAW IT -->
+<section id="budget">
+  <div class="sec-head">
+    <span class="tag">Habit 5 · Use real examples &nbsp;+&nbsp; Habit 6 · Draw it</span>
+    <h2>Budget builder: your first job at $15 an hour</h2>
+    <p class="muted">Where does the money go? Change the hours and the amounts, and watch the pie chart redraw. The example numbers are a starting point. Make them yours.</p>
+  </div>
+  <div class="panel bud-grid">
+    <div style="min-width:0">
+      <div class="paybox">
+        <label for="wage">Pay per hour<input id="wage" type="number" min="0" step="0.25" value="15"></label>
+        <label for="hours">Hours per week<input id="hours" type="number" min="0" max="60" step="1" value="20"></label>
+        <label for="keep">Take-home %<input id="keep" type="number" min="50" max="100" step="1" value="85"></label>
+      </div>
+      <p class="muted" style="font-size:.8rem;margin-top:.45rem">Take-home is an estimate: Social Security and Medicare take 7.65%, Illinois takes 4.95%, and a part-time worker usually owes little federal income tax.</p>
+      <div style="margin-top:.8rem">
+        <div class="payline"><span>Gross pay per month</span><b class="num" id="gross"></b></div>
+        <div class="payline"><span>Net pay per month (what you budget)</span><b class="num" id="net"></b></div>
+      </div>
+      <div id="groups"></div>
+    </div>
+    <div class="pie-wrap">
+      <svg id="pie" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Pie chart of the budget"></svg>
+      <div class="legend" id="legend"></div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTION -->
+<section id="question">
+  <div class="sec-head">
+    <span class="eyebrow">Last step on the checklist</span>
+    <h2>1 question for my teacher</h2>
+    <p class="muted">Being stuck is useful information. Write it down while it is fresh.</p>
+  </div>
+  <div class="panel why" style="max-width:720px">
+    <div class="starters" data-for="qText"></div>
+    <textarea id="qText" aria-label="Your question for your teacher" placeholder="I’m stuck on…"></textarea>
+    <div class="row">
+      <button class="btn" type="button" id="qCopy">Copy my question</button>
+      <span class="feedback ok" id="qMsg" aria-live="polite"></span>
+    </div>
+    <p class="muted" style="font-size:.88rem">Paste it into a Schoology message to your teacher, or bring it to class. It is saved on this device until you clear it.</p>
+  </div>
+</section>
+
+<footer>Personal Finance · How to Study Like a Pro. Sentence starters: “A ___ is ___.” · “This matters because ___.” · “A real example is ___.” · “I’m stuck on ___.”</footer>
+</div>
 
 <script>
-const FMP=(()=>{const K="fm-passport";
- function get(){try{const p=JSON.parse(localStorage.getItem(K));if(p&&p.s&&p.b)return p;}catch(e){}return {s:{},b:{},x:{}};}
- function save(p){try{localStorage.setItem(K,JSON.stringify(p));}catch(e){}}
- return {get,
-  stamp(slug,score){const p=get();const s=p.s[slug]||{n:0,best:null};s.n++;if(score!=null&&(s.best==null||score>s.best))s.best=score;s.t=Date.now();p.s[slug]=s;save(p);},
-  badge(id,name){const p=get();if(p.b[id])return false;p.b[id]=Date.now();save(p);if(name)fmToast("🏅 Passport badge earned: "+name);return true;},
-  count(key){const p=get();p.x=p.x||{};p.x[key]=(p.x[key]||0)+1;save(p);return p.x[key];}};})();
-function fmToast(t){let el=document.getElementById("fmToast");if(!el){el=document.createElement("div");el.id="fmToast";el.className="toast";el.setAttribute("role","status");document.body.appendChild(el);}
- el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),3800);}
+(function(){
+const $ = id => document.getElementById(id);
+const store = {
+  get(k,d){try{const v=localStorage.getItem('slap:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('slap:'+k,JSON.stringify(v))}catch(e){}}
+};
+const money = n => '$' + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money0 = n => '$' + Math.round(n).toLocaleString('en-US');
 
-const GAMES=[
- {f:"cs", where:"solo", isNew:true, name:"Case Files", big:"CER", color:"--cs", unit:"Case Studies", tags:["Claim · Evidence · Reasoning", "Units 0–9"],
-  d:"Read a real money decision, decide if it's smart, then pick the strongest evidence and reasoning. Shows a model CER after each case.", url:"/case-files/"},
- {f:"fin", where:"solo", isNew:true, name:"18 by 18: Target Match", big:"18", color:"--fin", unit:"Final Exam - Units 1–9", tags:["Memory match", "Learning targets"],
-  d:"Match each 18 by 18 target to its life rule, then spot which target a real money decision shows.", url:"/target-match/"},
- {f:"u0", where:"solo", isNew:true, name:"Growth on Growth", big:"2\u00d7", color:"--u0", unit:"Unit 0 - The Power of Compounding", tags:["18 by 18 #1", "Calculator"],
-  d:"The doubling penny, simple vs. compound growth, the Rule of 72 for investing, debt and inflation, and three investors who start at 18, 28 and 38.", url:"/growth-on-growth/"},
- {f:"u0", where:"solo", isNew:true, name:"Debt Doubler", big:"72 ÷ APR", color:"--u0", unit:"Unit 0 - The Power of Compounding", tags:["Solo", "8 cards", "Calculator"],
-  d:"Use the Rule of 72 to see how fast unpaid credit card and loan debt doubles, then race a saver against a borrower.", url:"/debt-doubler/"},
- {f:"u0", where:"partner", isNew:true, name:"Compound Duel", big:"1 v 1", color:"--u0", unit:"Unit 0 - The Power of Compounding", tags:["Two players", "Split screen"],
-  d:"Head-to-head compounding questions on one iPad.", url:"/compound-duel/"},
- {f:"u0", where:"class", isNew:true, name:"Compound Corners", big:"20", color:"--u0", unit:"Unit 0 - The Power of Compounding", tags:["Get up and move", "Timer"],
-  d:"Simple or compound? For me or against me? Plus Rule of 72 math rounds.", url:"/compound-corners/"},
- {f:"u0", where:"class", isNew:true, name:"Compound Showdown", big:"6\u00d75", color:"--u0", unit:"Unit 0 - The Power of Compounding", tags:["Teams", "Projector"],
-  d:"Growth on growth, Rule of 72, the penny, for or against me, time, and money decisions.", url:"/compound-showdown/"},
- {f:"fin", where:"class", isNew:true, name:"Final Showdown", big:"6\u00d75", color:"--fin", unit:"Final Exam - Units 1–9", tags:["Teams", "Projector"],
-  d:"Six categories across the whole semester, from paychecks to estate planning, plus a wager Final Round.", url:"/final-showdown/"},
- {f:"fin", where:"class", isNew:true, name:"Final Corners", big:"20", color:"--fin", unit:"Final Exam - Units 1–9", tags:["Get up and move", "Timer"],
-  d:"Twenty rounds, two or more from every unit. Move to the corner with your answer.", url:"/final-corners/"},
- {f:"fin", where:"partner", isNew:true, name:"Final Duel", big:"1 v 1", color:"--fin", unit:"Final Exam - Units 1–9", tags:["Two players", "Split screen"],
-  d:"Head-to-head review with questions from Units 1–9 on one iPad.", url:"/final-duel/"},
- {f:"fin", where:"solo", isNew:true, name:"Final Vault", big:"6 locks", color:"--fin", unit:"Final Exam - Units 1–9", tags:["Escape room", "Math"],
-  d:"One lock per part of the course: paycheck, bank & credit, car & home, investing, taxes and budget.", url:"/final-vault/"},
- {f:"fin", where:"solo", isNew:true, name:"Final Millionaire", big:"$1M", color:"--fin", unit:"Final Exam - Units 1–9", tags:["15 questions", "Lifelines"],
-  d:"Climb from $100 to $1,000,000 with questions from all nine units. Results show which units to study.", url:"/final-millionaire/"},
- {f:"u10", where:"solo", isNew:true, name:"Life at 22", big:"$/month", color:"--u10", unit:"Unit 10 - Final Case Study & Posters", tags:["Project tool", "Saves on this iPad"],
-  d:"Build your career's monthly money plan: paycheck, rent, car, saving and fun, with live checks against the 30%, 10% and 50/30/20 guidelines.", url:"/life-at-22/"},
- {f:"u9", where:"solo", isNew:true, name:"Budget Builder", big:"50/30/20", color:"--u9", unit:"Unit 9 - Insurance, Budgeting, and Estate Planning", tags:["Solo", "6 budgets"],
-  d:"Split pay 50/30/20, sort needs and wants, size an emergency fund and balance a real budget.", url:"/budget-builder/"},
- {f:"u9", where:"solo", isNew:true, name:"Cover Me", big:"Deductible", color:"--u9", unit:"Unit 9 - Insurance, Budgeting, and Estate Planning", tags:["Solo", "6 cards"],
-  d:"What you really pay on a medical bill, premiums vs. deductibles, insurance types, life insurance and estate documents.", url:"/cover-me/"},
- {f:"u9", where:"partner", isNew:true, name:"Life Duel", big:"Need?", color:"--u9", unit:"Unit 9 - Insurance, Budgeting, and Estate Planning", tags:["2 players, 1 iPad", "5–10 min"],
-  d:"Budgets, emergency funds, insurance and estate planning. First correct tap scores.", url:"/life-duel/"},
- {f:"u9", where:"partner", isNew:true, name:"Life Vault", big:"6 locks", color:"--u9", unit:"Unit 9 - Insurance, Budgeting, and Estate Planning", tags:["Partners or teams", "15–20 min"],
-  d:"Six locks build a classmate's budget, emergency fund, insurance and estate plan.", url:"/life-vault/"},
- {f:"u9", where:"class", isNew:true, name:"Life Corners", big:"4 corners", color:"--u9", unit:"Unit 9 - Insurance, Budgeting, and Estate Planning", tags:["Get up and move", "10–15 min"],
-  d:"Need, want or savings? Which insurance? Which document? Walk to your answer.", url:"/life-corners/"},
- {f:"u9", where:"class", isNew:true, name:"Life Showdown", big:"500", color:"--u9", unit:"Unit 9 - Insurance, Budgeting, and Estate Planning", tags:["Teams", "25–30 min"],
-  d:"Budgeting, emergency funds, health insurance, coverage types, life insurance and estate planning, with a plan-it final.", url:"/life-showdown/"},
- {f:"u8", where:"solo", isNew:true, name:"File It", big:"1040", color:"--u8", unit:"Unit 8 - Federal Taxes", tags:["Solo", "7 forms"],
-  d:"Do a 2026 return: taxable income, tax by bracket, refund or owe, marginal vs. effective rate, forms, credits vs. deductions.", url:"/file-it/"},
- {f:"u8", where:"solo", isNew:true, name:"Tax Trail", big:"FICA", color:"--u8", unit:"Unit 8 - Federal Taxes", tags:["Solo", "6 cards"],
-  d:"Payroll taxes, every tax on a paycheck, side-gig taxes, where tax dollars go and spotting IRS scams.", url:"/tax-trail/"},
- {f:"u8", where:"partner", isNew:true, name:"Tax Duel", big:"W-4?", color:"--u8", unit:"Unit 8 - Federal Taxes", tags:["2 players, 1 iPad", "5–10 min"],
-  d:"Brackets, forms, refunds, credits and rates. First correct tap scores.", url:"/tax-duel/"},
- {f:"u8", where:"partner", isNew:true, name:"Tax Vault", big:"6 locks", color:"--u8", unit:"Unit 8 - Federal Taxes", tags:["Partners or teams", "15–20 min"],
-  d:"Six locks walk through a classmate's 2026 tax return, from W-2 to refund.", url:"/tax-vault/"},
- {f:"u8", where:"class", isNew:true, name:"Tax Corners", big:"4 corners", color:"--u8", unit:"Unit 8 - Federal Taxes", tags:["Get up and move", "10–15 min"],
-  d:"Which form? Refund or owe? Credit or deduction? Walk to your answer.", url:"/tax-corners/"},
- {f:"u8", where:"class", isNew:true, name:"Tax Showdown", big:"500", color:"--u8", unit:"Unit 8 - Federal Taxes", tags:["Teams", "25–30 min"],
-  d:"Taxable income, brackets, rates and myths, forms, refund or owe, credits and gigs, with a file-the-return final.", url:"/tax-showdown/"},
- {f:"u7", where:"solo", isNew:true, name:"Grow It", big:"72", color:"--u7", unit:"Unit 7 - Investing & Retirement", tags:["Solo", "6 cards"],
-  d:"Compound growth year by year, the Rule of 72, starting at 22 vs. 32, the 401(k) match and Roth vs. traditional.", url:"/grow-it/"},
- {f:"u7", where:"solo", isNew:true, name:"Portfolio Picker", big:"+20%", color:"--u7", unit:"Unit 7 - Investing & Retirement", tags:["Solo", "6 cards"],
-  d:"Stock gains and losses, dividends, ranking risk, diversification and the hidden cost of fees.", url:"/portfolio-picker/"},
- {f:"u7", where:"partner", isNew:true, name:"Invest Duel", big:"Bull?", color:"--u7", unit:"Unit 7 - Investing & Retirement", tags:["2 players, 1 iPad", "5–10 min"],
-  d:"Stocks, bonds, index funds, compounding and retirement accounts. First correct tap scores.", url:"/invest-duel/"},
- {f:"u7", where:"partner", isNew:true, name:"Invest Vault", big:"6 locks", color:"--u7", unit:"Unit 7 - Investing & Retirement", tags:["Partners or teams", "15–20 min"],
-  d:"Six locks build a classmate's retirement plan, from compounding to risk.", url:"/invest-vault/"},
- {f:"u7", where:"class", isNew:true, name:"Invest Corners", big:"4 corners", color:"--u7", unit:"Unit 7 - Investing & Retirement", tags:["Get up and move", "10–15 min"],
-  d:"Stock or bond? Traditional or Roth? Bull or bear? Walk to your answer.", url:"/invest-corners/"},
- {f:"u7", where:"class", isNew:true, name:"Invest Showdown", big:"500", color:"--u7", unit:"Unit 7 - Investing & Retirement", tags:["Teams", "25–30 min"],
-  d:"Compound growth, starting early, retirement accounts, stocks and bonds, risk, and fees, with a free-money final.", url:"/invest-showdown/"},
- {f:"u6", where:"solo", isNew:true, name:"Rent Ready", big:"30%", color:"--u6", unit:"Unit 6 - Real Estate", tags:["Solo", "6 listings"],
-  d:"Check apartments against the 30% rule, count your move-in cash, split costs with roommates and read the lease.", url:"/rent-ready/"},
- {f:"u6", where:"solo", isNew:true, name:"House Hunt", big:"PITI", color:"--u6", unit:"Unit 6 - Real Estate", tags:["Solo", "6 homes"],
-  d:"Down payments and PMI, closing costs, the full monthly payment, the 28% rule and 15- vs. 30-year mortgages.", url:"/house-hunt/"},
- {f:"u6", where:"partner", isNew:true, name:"Home Duel", big:"Rent?", color:"--u6", unit:"Unit 6 - Real Estate", tags:["2 players, 1 iPad", "5–10 min"],
-  d:"Leases, deposits, mortgages, PITI and equity. First correct tap scores.", url:"/home-duel/"},
- {f:"u6", where:"partner", isNew:true, name:"Home Vault", big:"6 locks", color:"--u6", unit:"Unit 6 - Real Estate", tags:["Partners or teams", "15–20 min"],
-  d:"Six locks take a classmate from a first apartment to owning a condo.", url:"/home-vault/"},
- {f:"u6", where:"class", isNew:true, name:"Home Corners", big:"4 corners", color:"--u6", unit:"Unit 6 - Real Estate", tags:["Get up and move", "10–15 min"],
-  d:"Renter or homeowner? Rent or buy? Higher or lower? Walk to your answer.", url:"/home-corners/"},
- {f:"u6", where:"class", isNew:true, name:"Home Showdown", big:"500", color:"--u6", unit:"Unit 6 - Real Estate", tags:["Teams", "25–30 min"],
-  d:"Renting, move-in money, buying basics, PITI, 15 vs. 30 years and rent or buy, with a can-they-buy-it final.", url:"/home-showdown/"},
- {f:"u5", where:"solo", isNew:true, name:"Deal Desk", big:"OTD $", color:"--u5", unit:"Unit 5 - Cars & Lending", tags:["Solo", "8 deals"],
-  d:"Work real car deals: out-the-door price, down payment, total interest, 48 vs. 72 months and what your credit score costs you.", url:"/deal-desk/"},
- {f:"u5", where:"solo", isNew:true, name:"Road Test", big:"$/mo", color:"--u5", unit:"Unit 5 - Cars & Lending", tags:["Solo", "6 cards"],
-  d:"Compare what cars really cost each month: payment, insurance, gas and repairs. Then insurance, depreciation and buy vs. lease.", url:"/road-test/"},
- {f:"u5", where:"partner", isNew:true, name:"Car Duel", big:"APR", color:"--u5", unit:"Unit 5 - Cars & Lending", tags:["2 players, 1 iPad", "5–10 min"],
-  d:"Car prices, loans, credit, insurance and leasing. Same question on both sides. First correct tap scores.", url:"/car-duel/"},
- {f:"u5", where:"partner", isNew:true, name:"Dealership Vault", big:"6 locks", color:"--u5", unit:"Unit 5 - Cars & Lending", tags:["Partners or teams", "15–20 min"],
-  d:"Six locks take a classmate from sticker price to an affordable loan. Hints cost a minute.", url:"/dealership-vault/"},
- {f:"u5", where:"class", isNew:true, name:"Car Corners", big:"4 corners", color:"--u5", unit:"Unit 5 - Cars & Lending", tags:["Get up and move", "10–15 min"],
-  d:"Liability, collision or comprehensive? Higher or lower? Walk to your answer.", url:"/car-corners/"},
- {f:"u5", where:"class", isNew:true, name:"Auto Showdown", big:"500", color:"--u5", unit:"Unit 5 - Cars & Lending", tags:["Teams", "25–30 min"],
-  d:"The real price, loan math, credit and rates, affordability, insurance and buy vs. lease, with a whole-deal final round.", url:"/auto-showdown/"},
- {f:"u1", where:"solo", isNew:true, name:"Paycheck Builder", big:"Gross → Net", color:"--t11", unit:"Unit 1 - Payroll Deductions", tags:["Solo","10 min per career"],
-  d:"Pick a career and build its monthly paycheck, one deduction at a time. Use your own career from your career research, then compare it with minimum wage.", url:"/paycheck-builder/"},
- {f:"u1", where:"solo", isNew:true, name:"Check It!", big:"$ ___.__", color:"--t9", unit:"Unit 1 - Payroll Deductions", tags:["Solo","12 rounds"],
-  d:"Tap the parts of a check, write amounts in words, catch check-writing mistakes and fill in a direct deposit form.", url:"/check-it/"},
- {f:"u2", where:"solo", isNew:true, name:"Pay Stub Detective", big:"YTD?", color:"--t14", unit:"Unit 2 - Pay Stubs", tags:["Solo","6 cases"],
-  d:"Complete six real-looking pay stubs, read the YTD column and catch the line that payroll got wrong.", url:"/pay-stub-detective/"},
- {f:"u2", where:"solo", isNew:true, name:"Overtime Rush", big:"1.5×", color:"--t13", unit:"Unit 2 - Pay Stubs", tags:["Solo","8 timecards"],
-  d:"Work through timecards against the clock: overtime, a two-week pay period, commission and hourly vs. salary.", url:"/overtime-rush/"},
- {f:"u3", where:"solo", isNew:true, name:"Statement Sleuth", big:"–$35", color:"--t17", unit:"Unit 3 - Banking", tags:["Solo","5 statements"],
-  d:"Read real-looking bank statements: fill in balances, find the paycheck, catch the overdraft and add up the fees.", url:"/statement-sleuth/"},
- {f:"u3", where:"solo", isNew:true, name:"Savings Lab", big:"APY", color:"--t15", unit:"Unit 3 - Banking", tags:["Solo","8 cards"],
-  d:"Grow a CD with simple and compound interest, dodge fees and penalties, and pick the right account and bank.", url:"/savings-lab/"},
- {f:"u4", where:"solo", isNew:true, name:"Read the Fine Print", big:"APR", color:"--t18", unit:"Unit 4 - Credit", tags:["Solo","6 offers"],
-  d:"Compare credit card offers: earn the rewards, price out the interest, and figure out who each card is really for.", url:"/read-the-fine-print/"},
- {f:"mid", where:"solo", blooket:true, isNew:true, name:"Midterm Blooket (Units 2–5)", big:"40 Qs", color:"--t20", unit:"Midterm - Units 0–4", tags:["Solo","Any game mode"],
-  d:"Ten questions from each unit: paychecks, budgeting, federal taxes and banking.", url:"https://play.blooket.com/"},
- {f:"mid", where:"solo", name:"Money Math Sprint", big:"3:00", color:"--t1", unit:"Midterm - Units 0–4", tags:["Solo","3 min or untimed"],
-  d:"Race the clock on paycheck, pay stub, CD interest and credit utilization math. Wrong answers show the steps.", url:"/money-math-sprint/"},
- {f:"u1", where:"partner", isNew:true, name:"Deduction Duel", big:"7.65%", color:"--t3", unit:"Unit 1 - Payroll Deductions", tags:["2 players, 1 iPad","5–10 min"],
-  d:"Gross vs. net, FICA, benefits, 401(k) match and checks. Same question on both sides. First correct tap scores.", url:"/deduction-duel/"},
- {f:"u2", where:"partner", isNew:true, name:"Pay Stub Duel", big:"YTD", color:"--t12", unit:"Unit 2 - Pay Stubs", tags:["2 players, 1 iPad","5–10 min"],
-  d:"Overtime, hourly vs. salary vs. commission, YTD and pay periods. First correct tap scores.", url:"/pay-stub-duel/"},
- {f:"u3", where:"partner", isNew:true, name:"Bank Duel", big:"FDIC", color:"--t16", unit:"Unit 3 - Banking", tags:["2 players, 1 iPad","5–10 min"],
-  d:"Accounts, FDIC, CDs, overdrafts and debit vs. credit. Same question on both sides. First correct tap scores.", url:"/bank-duel/"},
- {f:"u4", where:"partner", isNew:true, name:"Scam or Legit?", big:"Scam?", color:"--t19", unit:"Unit 4 - Credit", tags:["2 players, 1 iPad","5–10 min"],
-  d:"Read the text, call or email and decide fast. Then learn what to do if your identity is stolen.", url:"/scam-or-legit/"},
- {f:"u4", where:"partner", name:"Credit Duel", big:"1 vs 1", color:"--t2", unit:"Unit 4 - Credit", tags:["2 players, 1 iPad","5–10 min"],
-  d:"Lay the iPad flat between you. Same question on both sides. First correct tap scores, and a wrong tap locks you out.", url:"/credit-duel/"},
- {f:"u4", where:"partner", name:"Credit Vault Escape", big:"6 locks", color:"--t5", unit:"Unit 4 - Credit", tags:["Partners","15–20 min"],
-  d:"Work together to crack six credit locks and earn the vault code. Hints cost you a minute. Fastest escape wins.", url:"/credit-vault-escape/"},
- {f:"u4", where:"solo", blooket:true, name:"Credit Blooket", big:"27 Qs", color:"--t7", unit:"Unit 4 - Credit", tags:["Solo","Any game mode"],
-  d:"Blooket review on credit scores, bureaus, the FICO pie and utilization.", url:"https://play.blooket.com/"},
- {f:"u1", where:"class", isNew:true, name:"Deduction Showdown", big:"500", color:"--t10", unit:"Unit 1 - Payroll Deductions", tags:["Teams","25–30 min"],
-  d:"Six categories from gross and net pay to checks and direct deposit, a hidden Double Points tile and a build-the-paycheck final round.", url:"/deduction-showdown/"},
- {f:"u2", where:"class", isNew:true, name:"Pay Stub Showdown", big:"500", color:"--t12", unit:"Unit 2 - Pay Stubs", tags:["Teams","25–30 min"],
-  d:"Overtime, pay types, commission, YTD, reading the stub and an Is It Right? category, with a build-the-stub final round.", url:"/pay-stub-showdown/"},
- {f:"u3", where:"class", isNew:true, name:"Bank Showdown", big:"500", color:"--t16", unit:"Unit 3 - Banking", tags:["Teams","25–30 min"],
-  d:"Accounts, interest and CDs, FDIC, overdrafts, debit vs. credit and reading a statement, with a grow-the-CD final round.", url:"/bank-showdown/"},
- {f:"mid", where:"class", name:"Future Millionaire", big:"$1M", color:"--t6", unit:"Midterm - Units 0–4", tags:["Whole class","15 min"],
-  d:"Climb the money ladder with 15 questions, three lifelines and three strikes.", url:"/future-millionaire/"},
- {f:"mid", where:"class", name:"Midterm Showdown", big:"500", color:"--t2", unit:"Midterm - Units 0–4", tags:["Teams","25–30 min"],
-  d:"Team board game covering paychecks, pay stubs, budgeting, taxes and banking, with a wager final round.", url:"/midterm-showdown/"},
- {f:"u4", where:"class", isNew:true, name:"Minimum Payment Trap", big:"74 yrs", color:"--t19", unit:"Unit 4 - Credit", tags:["Whole class","15 min"],
-  d:"Predict, then watch two classmates pay off $10,000 one minimum payment at a time. Then try your own card.", url:"/minimum-payment-trap/"},
- {f:"u4", where:"class", name:"Credit Showdown", big:"500", color:"--t3", unit:"Unit 4 - Credit", tags:["Teams","25–30 min"],
-  d:"Six credit categories, a hidden Double Points tile and a final round where you bet your points.", url:"/credit-showdown/"},
- {f:"u4", where:"class", name:"Climb to 850", big:"850", color:"--t8", unit:"Unit 4 - Credit", tags:["Whole class","15 min"],
-  d:"Make life choices from age 18 to 22 and watch your credit score rise or fall.", url:"/climb-to-850/"},
- {f:"u4", where:"class", name:"Credit Corners", big:"4 corners", color:"--t4", unit:"Unit 4 - Credit", tags:["Get up and move","10–15 min"],
-  d:"Walk to the corner with your answer before the timer runs out. Survivor mode: last one standing wins.", url:"/credit-corners/"},
- {f:"u4", where:"class", name:"You're the Lender", big:"Approved?", color:"--t9", unit:"Unit 4 - Credit", tags:["Whole class","15 min"],
-  d:"Read real-looking credit reports and decide who gets the car loan, and at what rate.", url:"/youre-the-lender/"},
- {f:"u1", where:"partner", isNew:true, name:"Paycheck Vault", big:"6 locks", color:"--t11", unit:"Unit 1 - Payroll Deductions", tags:["Partners or teams","15–20 min"],
-  d:"Crack six payroll locks to build Riya's paycheck from gross to net. Hints cost a minute. Fastest escape wins.", url:"/paycheck-vault/"},
- {f:"u2", where:"partner", isNew:true, name:"Pay Stub Vault", big:"6 locks", color:"--t12", unit:"Unit 2 - Pay Stubs", tags:["Partners or teams","15–20 min"],
-  d:"Overtime, pay types, commission, YTD and a pay stub to finish. Six locks, one vault code.", url:"/pay-stub-vault/"},
- {f:"u3", where:"partner", isNew:true, name:"Bank Vault", big:"6 locks", color:"--t16", unit:"Unit 3 - Banking", tags:["Partners or teams","15–20 min"],
-  d:"Pick accounts, read a statement, survive an overdraft and grow a CD to open the vault.", url:"/bank-vault/"},
- {f:"mid", where:"partner", isNew:true, name:"Midterm Vault", big:"6 locks", color:"--t20", unit:"Midterm - Units 0–4", tags:["Partners or teams","20 min"],
-  d:"Six locks: paycheck, overtime & YTD, a budget, a tax return, a CD and bank fees. Escape before the midterm.", url:"/midterm-vault/"},
- {f:"mid", where:"partner", isNew:true, name:"Midterm Duel", big:"1 vs 1", color:"--t6", unit:"Midterm - Units 0–4", tags:["2 players, 1 iPad","5–10 min"],
-  d:"32 questions from Units 2–5: paychecks, budgeting, taxes and banking. Same question on both sides. First correct tap scores.", url:"/midterm-duel/"},
- {f:"u1", where:"class", isNew:true, name:"Paycheck Corners", big:"4 corners", color:"--t11", unit:"Unit 1 - Payroll Deductions", tags:["Get up and move","10–15 min"],
-  d:"Gross or net? Tax or benefit? Walk to your corner before the timer runs out.", url:"/paycheck-corners/"},
- {f:"u2", where:"class", isNew:true, name:"Pay Stub Corners", big:"4 corners", color:"--t12", unit:"Unit 2 - Pay Stubs", tags:["Get up and move","10–15 min"],
-  d:"Hourly, salary or commission? Overtime or not? Pay period or pay date? Pick a corner.", url:"/pay-stub-corners/"},
- {f:"u3", where:"class", isNew:true, name:"Bank Corners", big:"4 corners", color:"--t16", unit:"Unit 3 - Banking", tags:["Get up and move","10–15 min"],
-  d:"Checking, savings, HYSA or CD? Earn or pay interest? Debit or credit? Move to your answer.", url:"/bank-corners/"},
- {f:"mid", where:"class", isNew:true, name:"Midterm Corners", big:"4 corners", color:"--t20", unit:"Midterm - Units 0–4", tags:["Get up and move","15 min"],
-  d:"Twenty rounds, five each from Units 2–5. Survivor mode: last one standing wins.", url:"/midterm-corners/"}
-,
- {"f": "u1", "where": "partner", "isNew": true, "_n": true, "name": "Compound Vault", "big": "6 locks", "color": "--t5", "unit": "Unit 1 - The Power of Compounding", "tags": ["Partners or teams", "15–20 min"], "d": "Crack six locks: simple vs. compound, the Rule of 72, the doubling penny, debt that doubles, inflation, and whether compounding works for you or against you.", "url": "/compound-vault/"},
- {"f": "u1", "where": "solo", "isNew": true, "_n": true, "name": "Double Trouble", "big": "×2", "color": "--t11", "unit": "Unit 1 - The Power of Compounding", "tags": ["Solo", "10 rounds", "New numbers every game"], "d": "Ten rounds of Rule of 72 debt math with new numbers every game: years to double, debt after years, payday loans, and saving vs. owing.", "url": "/double-trouble/"},
- {"f": "u10", "where": "solo", "isNew": true, "_n": true, "name": "Life Happens", "big": "12 mo", "color": "--u10", "unit": "Unit 10 - Final Case Study & Posters", "tags": ["Solo", "Life sim", "15 min"], "d": "You're 22. Pick a career, set up your budget, insurance and 401(k), then live 12 months of surprises: raises, crashes, scams and car trouble.", "url": "/life-happens/"},
- {"f": "fin", "where": "solo", "isNew": true, "_n": true, "name": "Final Math Sprint", "big": "5:00", "color": "--fin", "unit": "Final Exam - Units 1–9", "tags": ["Solo", "5 min or untimed", "All 9 units"], "d": "Race the clock on the math from every unit: compounding, paychecks, taxes, credit, car loans, PITI, insurance bills and 401(k) matches. Wrong answers show the steps, and results point you to the units to fix.", "url": "/final-math-sprint/"},
- {"f": "fin", "where": "solo", "isNew": true, "_n": true, "name": "Price Check", "big": "$?", "color": "--fin", "unit": "Final Exam - Units 1–9", "tags": ["Solo or class", "20 prices", "15 min"], "d": "Guess what life really costs: new and used cars, a home, Arlington Heights rent, gas, insurance, Harper and U of I tuition, a wedding and Netflix. Real prices from the news, plus the class math behind them.", "url": "/price-check/"},
- {"f": "u3", "where": "class", "isNew": true, "_n": true, "name": "Budget Squeeze", "big": "$865", "color": "--t19", "unit": "Unit 3 - Budgeting", "tags": ["Whole class", "Teams vote", "25–35 min"], "d": "A classmate's dream budget is $865 over. The class votes on 6 real trade-offs (roommate? used car? meal prep?), gives every dollar a job, then 3 Life Happens cards test the plan.", "url": "/budget-squeeze/"},
-{"f": "u3", "where": "class", "isNew": true, "_n": true, "name": "Budget Corners", "big": "22", "color": "--t2", "unit": "Unit 3 - Budgeting", "tags": ["Get up and move", "Timer"], "d": "Need or want? Fixed, variable or unexpected? Which 50/30/20 bucket? Plus goal types and budget math rounds.", "url": "/budget-corners/"},
-{"f": "u3", "where": "class", "isNew": true, "_n": true, "name": "Budget Showdown", "big": "6×5", "color": "--t9", "unit": "Unit 3 - Budgeting", "tags": ["Teams", "Projector"], "d": "Needs vs. wants, fixed/variable/surprise, 50/30/20, budget math, goals and emergency funds, and Spot the Mistake. Final round: Make It Fit.", "url": "/budget-showdown/"},
-{"f": "u3", "where": "solo", "isNew": true, "_n": true, "name": "Paycheck to Paycheck", "big": "Day 30", "color": "--u7", "unit": "Unit 3 - Budgeting", "tags": ["Solo", "Life sim", "10–15 min"], "d": "Survive a month on your first paycheck. Bills come out on their own, life throws choices at you, and you try to reach day 30 with no overdrafts or card debt.", "url": "/paycheck-to-paycheck/"},
- {"f": "u3", "where": "solo", "isNew": true, "_n": true, "name": "Swipe It", "big": "← →", "color": "--t13", "unit": "Unit 3 - Budgeting", "tags": ["Solo", "60 seconds", "4 decks"], "d": "Swipe fast: need or want, fixed or variable, helps or hurts your credit, stock or bond. Build a streak.", "url": "/swipe-it/"},
- {"f": "u8", "where": "solo", "isNew": true, "_n": true, "name": "Insurance Roulette", "big": "Spin!", "color": "--t7", "unit": "Unit 8 - Insurance", "tags": ["Solo or class", "Wheel", "10 min"], "d": "Pick health, auto and renters coverage, then spin your year: ER visits, hail, break-ins, crashes. See what insurance really saved you.", "url": "/insurance-roulette/"},
- {"f": "u9", "where": "solo", "isNew": true, "_n": true, "name": "Market Time Machine", "big": "30 yrs", "color": "--t15", "unit": "Unit 9 - Investing, Retirement & Estate Planning", "tags": ["Solo", "Chart", "10 min"], "d": "Invest $10,000 at 22 and fast-forward to 52. Index fund, one hot stock, a managed fund or savings? Survive the crashes without panic-selling.", "url": "/market-time-machine/"},
- {"f": "cs", "where": "solo", "isNew": true, "_n": true, "name": "Make the Call", "big": "4/4", "color": "--cs", "unit": "Case Studies", "tags": ["Claim · Calculate · Evidence · Advice", "18 cases", "Units 1–9"], "d": "Build a 4-box case study answer one box at a time: make the claim, run the number, pick your evidence and write advice with word-bank words. Scored out of 4, with a model answer.", "url": "/make-the-call/"},
- {"f": "cs", "where": "partner", "isNew": true, "_n": true, "name": "Grade It", "big": "0·½·1", "color": "--cs", "unit": "Case Studies", "tags": ["Solo or partners", "Think like the teacher", "Units 1–9"], "d": "Score real-looking student case study answers box by box, then see the teacher's score and why. Learn what a 4 / 4 answer looks like before you write one.", "url": "/grade-it/"},
- {"f": "cs", "where": "class", "isNew": true, "_n": true, "name": "Case Study Showdown", "big": "VS", "color": "--cs", "unit": "Case Studies", "tags": ["Teams", "Projector", "Whiteboards"], "d": "Teams race through a real case one box at a time with a timer: claim, calculation, evidence and advice, then the model answer. Bonus points for word-bank words.", "url": "/case-showdown/"},
- {"f": "u10", "where": "solo", "isNew": true, "_n": true, "name": "Client File", "big": "$ in/out", "color": "--cs", "unit": "Unit 10 - Final Case Study & Posters", "tags": ["Final case study practice", "3 clients", "Life Event"], "d": "Be the advisor: find a client's monthly take-home and shortfall, put fixes in the advising order, run the numbers on a Life Event, and write an advisor memo.", "url": "/client-file/"},
- {"f": "cs", "where": "class", "isNew": true, "_n": true, "name": "Money Would You Rather", "big": "A or B?", "color": "--t18", "unit": "Case Studies", "tags": ["Whole class", "Projector", "Any unit"], "d": "Two money choices, the class votes, then the math reveal. A penny that doubles or $1 million? New car or used car + investing?", "url": "/would-you-rather/"}];
-const NEWU={"u1": "Unit 1 - The Power of Compounding", "u2": "Unit 2 - Your Paycheck", "u3": "Unit 3 - Budgeting", "u4": "Unit 4 - Federal Taxes", "u5": "Unit 5 - Banking", "mid": "Midterm - Units 2–5", "u6": "Unit 6 - Credit", "u7": "Unit 7 - Big Purchases", "u8": "Unit 8 - Insurance", "u9": "Unit 9 - Investing, Retirement & Estate Planning", "u10": "Unit 10 - Final Case Study & Posters", "fin": "Final Exam - Units 1–9", "cs": "Case Studies"}, OLDF={"u0": "u1", "u1": "u2", "u2": "u2", "u3": "u5", "u4": "u6", "mid": "mid", "u5": "u7", "u6": "u7", "u7": "u9", "u8": "u4", "u10": "u10", "fin": "fin", "cs": "cs"}, BYNAME={"Budget Builder": "u3", "Life Duel": "u3", "Cover Me": "u8", "Life Corners": "u8", "Life Vault": "u9", "Life Showdown": "u9"};
-GAMES.forEach(g=>{ if(!g._n){ g.f=BYNAME[g.name]||OLDF[g.f]||g.f; g.unit=NEWU[g.f]||g.unit; g.tags=g.tags.map(t=>t.replace('Units 0–9','Units 1–9')); } });
-const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-function played(g){const s=FMP.get().s, k=g.url.replace(/\//g,"");return !!(s[k]||Object.keys(s).some(x=>x.startsWith(k+"-")));}
-function card(g){ return `<article class="card">
-  <div class="cart" style="background:var(${g.color})"><span class="unit">${esc(g.unit)}</span><span class="big">${esc(g.big)}</span>${g.isNew?`<span class="new">NEW</span>`:""}</div>
-  <div class="body"><h3>${esc(g.name)}</h3><div class="meta">${g.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><p>${esc(g.d)}</p>
-  ${g.blooket?`<div class="blooket"><span class="code">Your teacher will give you the game code.</span><a class="play alt" href="${g.url}" target="_blank" rel="noopener">Join on Blooket</a></div>`
-    :`<a class="play" href="${g.url}" target="_blank" rel="noopener" data-slug="${g.url.replace(/\//g,'')}">Play ${esc(g.name)}</a>${played(g)?`<span class="played">✓ In your passport</span>`:""}`}</div></article>`; }
-// NEW badge: only these games show "NEW" (newest first). Edit this list when you add games.
-const NEWEST=["/client-file/","/make-the-call/","/grade-it/","/case-showdown/","/final-math-sprint/"];
-GAMES.forEach(g=>{ g.isNew = NEWEST.includes(g.url); });
-const UO={u1:1,u2:2,u3:3,u4:4,u5:5,mid:6,u6:7,u7:8,u8:9,u9:10,u10:11,fin:12,cs:13};
-let filter="all";
-try{ const s=localStorage.getItem("arcade-filter"); if(s&&document.querySelector(`.chip[data-f="${s}"]`)) filter=s; }catch(e){}
-function render(){
-  const note=document.getElementById("filterNote");
-  if(note){ const chip=document.querySelector(`.chip[data-f="${filter}"]`);
-    note.hidden = filter==="all";
-    if(filter!=="all") note.innerHTML=`Showing <b>${esc(chip?chip.textContent:"one unit")}</b> games only. <button type="button" id="showAll">Show all games</button>`;
-    const sa=document.getElementById("showAll"); if(sa) sa.onclick=()=>{ filter="all"; try{ localStorage.setItem("arcade-filter","all"); }catch(e){} render(); }; }
-  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed", String(c.dataset.f===filter)));
-  ["solo","partner","class"].forEach(w=>{ const list=GAMES.filter(g=>g.where===w && (filter==="all"||g.f===filter)).sort((a,b)=>UO[a.f]-UO[b.f]);
-    document.getElementById(w).innerHTML = list.length ? list.map(card).join("") : `<p class="empty">No games here for this filter.</p>`; });
+/* ---------- Habits ---------- */
+const HABITS = [
+  {t:'Quiz yourself', m:'Close your notes. Try to remember. Then check.', pf:'Cover your notes. List the parts of a paycheck (gross pay, net pay, taxes, deductions).', pro:'New drivers take practice tests before the written driver’s license exam.', link:'#quiz', lt:'Try the flashcards'},
+  {t:'Space it out', m:'Study a little on many days, not a lot on one night.', pf:'Review 10 minutes on 3 different days before the quiz, not 30 minutes the night before.', pro:'Musicians practice 20 minutes a day instead of 3 hours once a week.', link:'#space', lt:'Plan your 3 study days'},
+  {t:'Mix it up', m:'Practice different kinds of problems together.', pf:'Mix problems on budgeting, simple interest, and compound interest. Ask: “Which formula do I need?”', pro:'Cashiers handle cash, cards, and returns all mixed together during one shift.', link:'#mix', lt:'Do mixed practice'},
+  {t:'Ask “why?”', m:'Explain why something is true, not just what it is.', pf:'Why does paying only the minimum on a credit card cost so much? Why does starting to save early matter?', pro:'Smart shoppers ask why a deal says “0% interest” before they sign up.', link:'#why', lt:'Answer a why question'},
+  {t:'Use real examples', m:'Connect ideas to real life.', pf:'Make a budget for a first job paying $15 an hour. Where does the money go?', pro:'Loan officers walk customers through a payment plan using their real paycheck.', link:'#budget', lt:'Build the $15/hour budget'},
+  {t:'Draw it', m:'Turn words into a picture, chart, or timeline.', pf:'Draw a pie chart of a monthly budget: needs, wants, and savings.', pro:'Budgeting apps turn spending into pie charts so you can see where your money goes.', link:'#budget', lt:'See your budget as a pie'}
+];
+const grid = $('habitGrid');
+HABITS.forEach((h,i)=>{
+  const card = document.createElement('article');
+  card.className='habit'; card.dataset.open='false';
+  card.innerHTML = `<button type="button" aria-expanded="false" aria-controls="hm${i}">
+      <span class="n">${i+1}</span><span class="t">${h.t}<small>${h.m}</small></span>
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <dl class="more" id="hm${i}" hidden>
+      <div><dt>Try it in Personal Finance</dt><dd>${h.pf}</dd></div>
+      <div><dt>Pros do it too</dt><dd>${h.pro}</dd></div>
+      <div><a href="${h.link}">${h.lt} ↓</a></div>
+    </dl>`;
+  card.querySelector('button').addEventListener('click',()=>setOpen(card, card.dataset.open!=='true'));
+  grid.appendChild(card);
+});
+function setOpen(card,open){card.dataset.open=String(open);card.querySelector('button').setAttribute('aria-expanded',String(open));card.querySelector('.more').hidden=!open;}
+$('toggleAll').addEventListener('click',e=>{
+  const cards=[...grid.children]; const open=!cards.every(c=>c.dataset.open==='true');
+  cards.forEach(c=>setOpen(c,open)); e.target.textContent=open?'Close all six':'Open all six';
+});
+
+/* ---------- Flashcards ---------- */
+const CARDS = [
+  ['pay','Gross pay','All the money you earn before anything is taken out.'],
+  ['pay','Net pay','Your take-home pay: what is left after taxes and deductions.'],
+  ['pay','Deduction','Money taken out of your paycheck, like taxes or insurance.'],
+  ['pay','FICA','Social Security (6.2%) plus Medicare (1.45%) taken from your pay: 7.65% total.'],
+  ['pay','Withholding','Tax your employer takes out of each paycheck and sends to the government for you.'],
+  ['pay','W-4','The form you fill out at a new job so your employer knows how much federal tax to withhold.'],
+  ['int','Principal','The starting amount of money you save, invest, or borrow.'],
+  ['int','Simple interest','Interest earned only on the principal. I = P × r × t.'],
+  ['int','Compound interest','Interest earned on the principal and on interest you already earned. A = P(1 + r)ᵗ.'],
+  ['int','Rule of 72','72 ÷ interest rate ≈ years for money to double. At 6%, about 12 years.'],
+  ['bud','Budget','A plan for how you will spend and save your money each month.'],
+  ['bud','Needs vs. wants','Needs keep you safe and working (rent, food, transportation). Wants are extras (concerts, eating out).'],
+  ['bud','50/30/20 rule','A starting budget: 50% of net pay to needs, 30% to wants, 20% to savings.'],
+  ['bud','Emergency fund','Savings set aside for surprises, like a car repair or losing a job.']
+];
+let deck=[], idx=0, known=0;
+function buildDeck(){
+  const f=$('deckSel').value; deck=CARDS.filter(c=>f==='all'||c[0]===f); idx=0; known=0; showCard();
 }
-document.addEventListener("click",e=>{const a=e.target.closest("a.play[data-slug]");if(!a)return;FMP.stamp(a.dataset.slug);if(Object.keys(FMP.get().s).length===1)FMP.badge("first-stamp","First Stamp");setTimeout(render,300);});
-document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{ filter=c.dataset.f; try{ localStorage.setItem("arcade-filter",filter); }catch(e){} render(); });
-render();
-// "Today" card: same lesson calendar as the Daily Agenda (and the same Blocks setting).
-const TODAY_ROWS=[[1, "Jan 6", "Jan 6", "Unit 1: The Power of Compounding", "Welcome to #FutureMillionaires", "I can explain what I would do with $100,000 and why.", [["18 by 18: Target Match", "/target-match/"]], "/lessons/day-1/"], [2, "Jan 7", "Jan 8", "Unit 1: The Power of Compounding", "Discover the magic of compounding", "I can calculate simple and compound growth and use the Rule of 72.", [["NGPF Compound Interest Time Machine", "https://www.ngpf.org/interactives/compound-interest-time-machine"], ["Growth on Growth", "/growth-on-growth/"], ["Compound Corners", "/compound-corners/"]], "/lessons/day-2/"], [3, "Jan 11", "Jan 12", "Unit 1: The Power of Compounding", "Time is your superpower", "I can explain why starting early matters, even with small amounts.", [["Compound Showdown", "/compound-showdown/"], ["Compound Duel", "/compound-duel/"]], "/lessons/day-3/"], [4, "Jan 13", "Jan 14", "Unit 2: Your Paycheck", "Gross pay & the career search", "I can calculate gross monthly income from an annual salary.", [["Paycheck Builder", "/paycheck-builder/"]], "/lessons/day-4/"], [5, "Jan 15", "Jan 19", "Unit 2: Your Paycheck", "Payroll deductions", "I can identify and calculate payroll deductions.", [["Check It!", "/check-it/"], ["Deduction Duel", "/deduction-duel/"]], "/lessons/day-5/"], [6, "Jan 20", "Jan 21", "Unit 2: Your Paycheck", "My First Paycheck", "I can calculate net pay from gross pay and deductions.", [["Paycheck Vault", "/paycheck-vault/"], ["Paycheck Corners", "/paycheck-corners/"]], "/lessons/day-6/"], [7, "Jan 22", "Jan 25", "Unit 2: Your Paycheck", "Hourly, salary & commission", "I can compare hourly, salary and commission pay and calculate overtime.", [["Overtime Rush", "/overtime-rush/"], ["Pay Stub Duel", "/pay-stub-duel/"]], "/lessons/day-7/"], [8, "Jan 26", "Jan 27", "Unit 2: Your Paycheck", "Reading a pay stub & YTD", "I can read a pay stub and calculate YTD totals.", [["Pay Stub Detective", "/pay-stub-detective/"], ["Pay Stub Vault", "/pay-stub-vault/"]], "/lessons/day-8/"], [9, "Jan 28", "Jan 29", "Unit 2: Your Paycheck", "Review + Unit 2 Quiz", "I can show what I know about my paycheck.", [["Deduction Showdown", "/deduction-showdown/"], ["Pay Stub Corners", "/pay-stub-corners/"], ["Pay Stub Showdown", "/pay-stub-showdown/"]], "/lessons/day-9/"], [10, "Feb 1", "Feb 2", "Unit 3: Budgeting", "Spend on what matters", "I can sort expenses and explain how spending reflects what matters to me.", [["Budget Corners", "https://214-personal-finance.vercel.app/budget-corners/"], ["Budget Builder", "/budget-builder/"]], "/lessons/day-10/"], [11, "Feb 3", "Feb 4", "Unit 3: Budgeting", "Build a zero-based budget", "I can build a zero-based budget from my take-home pay and check it with 50/30/20.", [["Budget Squeeze", "https://214-personal-finance.vercel.app/budget-squeeze/"], ["Budget Builder", "/budget-builder/"], ["Life Duel", "/life-duel/"]], "/lessons/day-11/"], [12, "Feb 5", "Feb 8", "Unit 3: Budgeting", "Let's Go on Vacation", "I can stay within a budget, keep a cushion and explain my trade-offs.", [["Budget Builder", "/budget-builder/"]], "/lessons/day-12/"], [13, "Feb 9", "Feb 10", "Unit 3: Budgeting", "Review + Unit 3 Quiz", "I can show what I know about budgeting.", [["Budget Showdown", "https://214-personal-finance.vercel.app/budget-showdown/"], ["Budget Builder", "/budget-builder/"], ["Case Files", "/case-files/"]], "/lessons/day-13/"], [14, "Feb 11", "Feb 16", "Unit 4: Federal Taxes", "Taxable income & brackets", "I can calculate taxable income and use tax brackets.", [["File It", "/file-it/"], ["Tax Corners", "/tax-corners/"]], "/lessons/day-14/"], [15, "Feb 17", "Feb 18", "Unit 4: Federal Taxes", "W-2, W-4, 1040 & refunds", "I can read a W-2, decide refund vs. owe, and know when to change my W-4 or file.", [["Tax Trail", "/tax-trail/"], ["Tax Duel", "/tax-duel/"], ["Tax Vault", "/tax-vault/"]], "/lessons/day-15/"], [16, "Feb 19", "Feb 22", "Unit 4: Federal Taxes", "Review + Unit 4 Quiz", "I can show what I know about federal taxes.", [["Tax Showdown", "/tax-showdown/"], ["Case Files", "/case-files/"]], "/lessons/day-16/"], [17, "Feb 23", "Feb 24", "Unit 5: Banking", "Savings, interest & HYSAs", "I can explain how savings accounts, interest and HYSAs work.", [["Savings Lab", "/savings-lab/"], ["Bank Vault", "/bank-vault/"]], "/lessons/day-17/"], [18, "Feb 25", "Feb 26", "Unit 5: Banking", "Checking, statements & debit cards", "I can read a bank statement and explain how overdrafts happen.", [["Statement Sleuth", "/statement-sleuth/"], ["Bank Duel", "/bank-duel/"]], "/lessons/day-18/"], [19, "Mar 1", "Mar 2", "Unit 5: Banking", "Would You Bank There?", "I can research and compare real banks for my needs.", [["Bank Corners", "/bank-corners/"]], "/lessons/day-19/"], [20, "Mar 3", "Mar 4", "Unit 5: Banking", "Review + Unit 5 Quiz", "I can show what I know about banking.", [["Bank Showdown", "/bank-showdown/"]], "/lessons/day-20/"], [21, "Mar 5", "Mar 8", "Midterm", "Midterm review", "I can review Units 2–5 and find what I still need to study.", [["Midterm Showdown", "/midterm-showdown/"], ["Midterm Blooket (Units 2–5)", "https://play.blooket.com/"], ["Midterm Vault", "/midterm-vault/"], ["Future Millionaire", "/future-millionaire/"]], "/lessons/day-21/"], [22, "Mar 9", "Mar 10", "Midterm", "Midterm Exam (Units 2–5)", "I can show what I know about Units 2–5.", [["Money Math Sprint", "/money-math-sprint/"]], "/lessons/day-22/"], [23, "Mar 11", "Mar 12", "Unit 6: Credit", "Credit scores & the FICO pie", "I can explain credit score ranges and the 5 FICO factors.", [["Climb to 850", "/climb-to-850/"], ["Credit Duel", "/credit-duel/"]], "/lessons/day-23/"], [24, "Mar 15", "Mar 16", "Unit 6: Credit", "Bureaus, reports & building credit", "I can explain credit reports and 4 ways to establish credit.", [["Read the Fine Print", "/read-the-fine-print/"], ["Scam or Legit?", "/scam-or-legit/"]], "/lessons/day-24/"], [25, "Mar 17", "Mar 18", "Unit 6: Credit", "Credit cards, APR & utilization", "I can calculate credit utilization and explain how APR works.", [["Cost of Borrowing (NGPF)", "https://www.ngpf.org/interactives/cost-of-borrowing"], ["Minimum Payment Trap", "/minimum-payment-trap/"], ["You're the Lender", "/youre-the-lender/"]], "/lessons/day-25/"], [26, "Mar 19", "Mar 29", "Unit 6: Credit", "Review + Unit 6 Quiz", "I can show what I know about credit.", [["Credit Showdown", "/credit-showdown/"], ["Credit Corners", "/credit-corners/"]], "/lessons/day-26/"], [27, "Mar 30", "Mar 31", "Unit 7: Big Purchases", "Car basics & warranties", "I can compare buying new, used and CPO, and explain car warranties.", [["Deal Desk", "/deal-desk/"], ["Car Corners", "/car-corners/"]], "/lessons/day-27/"], [28, "Apr 1", "Apr 2", "Unit 7: Big Purchases", "Pre-approval, timing & loan math", "I can estimate the total cost of a car loan.", [["Road Test", "/road-test/"], ["Car Duel", "/car-duel/"], ["Dealership Vault", "/dealership-vault/"]], "/lessons/day-28/"], [29, "Apr 5", "Apr 6", "Unit 7: Big Purchases", "Rent or Buy?", "I can explain the costs of renting and buying a home.", [["Rent Ready", "/rent-ready/"], ["Home Corners", "/home-corners/"]], "/lessons/day-29/"], [30, "Apr 9", "Apr 12", "Unit 7: Big Purchases", "Paying for College", "I can find a college's net price, put aid in the right order and judge how much to borrow.", [["College Scorecard", "https://collegescorecard.ed.gov/"], ["FAFSA (studentaid.gov)", "https://studentaid.gov/"]], "/lessons/day-30/"], [31, "Apr 13", "Apr 14", "Unit 7: Big Purchases", "Review + Unit 7 Quiz", "I can show what I know about buying a car and a home.", [["Auto Showdown", "/auto-showdown/"], ["Home Showdown", "/home-showdown/"], ["Case Files", "/case-files/"]], "/lessons/day-31/"], [32, "Apr 15", "Apr 16", "Unit 8: Insurance", "Insurance", "I can explain how insurance protects my money.", [["Cover Me", "/cover-me/"], ["Insurance Roulette", "/insurance-roulette/"]], "/lessons/day-32/"], [33, "Apr 19", "Apr 20", "Unit 8: Insurance", "Deductibles, premiums & real scenarios", "I can compare premiums and deductibles and choose coverage for a situation.", [["Cover Me", "/cover-me/"], ["Life Corners", "/life-corners/"]], "/lessons/day-33/"], [34, "Apr 21", "Apr 22", "Unit 8: Insurance", "Review + Unit 8 Quiz", "I can show what I know about insurance.", [["Life Corners", "/life-corners/"], ["Case Files", "/case-files/"]], "/lessons/day-34/"], [35, "Apr 23", "Apr 26", "Unit 9: Investing, Retirement & Estate Planning", "Risk, reward, stocks & bonds", "I can explain risk and reward, compare stocks and bonds, and use real stock data to explain diversification.", [["5 Stocks on Your Birthday (NGPF)", "https://www.ngpf.org/interactives/stock-tracker"], ["S&P 500 Return Calculator", "https://www.officialdata.org/us/stocks/s-p-500/"], ["Portfolio Picker", "/portfolio-picker/"], ["My Classroom Investor (Vanguard)", "https://myclassroomeconomy.org/en/invest"]], "/lessons/day-35/"], [36, "Apr 27", "Apr 28", "Unit 9: Investing, Retirement & Estate Planning", "Index funds, ETFs & target-date funds", "I can compare index funds, mutual funds, ETFs and target-date funds.", [["NGPF Investing Sim", "https://ngpf.org/investing-sim/"], ["Invest Duel", "/invest-duel/"], ["Portfolio Picker", "/portfolio-picker/"], ["My Classroom Investor (Vanguard)", "https://myclassroomeconomy.org/en/invest"]], "/lessons/day-36/"], [37, "Apr 29", "Apr 30", "Unit 9: Investing, Retirement & Estate Planning", "Retirement: 401(k), Roth & Social Security", "I can explain 401(k)s, IRAs, Roth accounts and Social Security.", [["Grow It", "/grow-it/"], ["Invest Vault", "/invest-vault/"], ["My Classroom Investor (Vanguard)", "https://myclassroomeconomy.org/en/invest"]], "/lessons/day-37/"], [38, "May 3", "May 4", "Unit 9: Investing, Retirement & Estate Planning", "Wills, trusts & beneficiaries", "I can explain wills, trusts and estate planning.", [["Life Vault", "/life-vault/"], ["Life Showdown", "/life-showdown/"], ["My Classroom Investor (Vanguard)", "https://myclassroomeconomy.org/en/invest"]], "/lessons/day-38/"], [39, "May 5", "May 6", "Unit 9: Investing, Retirement & Estate Planning", "Review + Unit 9 Quiz", "I can show what I know about investing, retirement and estate planning.", [["Invest Showdown", "/invest-showdown/"], ["Case Files", "/case-files/"]], "/lessons/day-39/"], [40, "May 7", "May 10", "Unit 10: Final Case Study & Posters", "Final Case Study Launch", "I can find my client's monthly take-home pay and whether they're over or under each month.", [["Case Files", "/case-files/"]], "/lessons/day-40/"], [41, "May 11", "May 12", "Unit 10: Final Case Study & Posters", "Advise Your Client", "I can back every piece of advice with a number and handle a Life Event.", [["Case Files", "/case-files/"]], "/lessons/day-41/"], [42, "May 13", "May 14", "Unit 10: Final Case Study & Posters", "Pitch + Advisor Memo", "I can judge advice by its numbers and write my own advisor memo.", [["Case Files", "/case-files/"]], "/lessons/day-42/"], [43, "May 17", "May 18", "Unit 10: Final Case Study & Posters", "Poster Launch + Workday", "I can teach one accurate money idea with a number.", [], "/lessons/day-43/"], [44, "May 19", "May 20", "Unit 10: Final Case Study & Posters", "Poster Finish + Gallery Walk", "I can learn from my classmates' money ideas and set a goal for Future Me.", [], "/lessons/day-44/"], [45, "May 21", "May 24", "Final Exam Review", "Final exam review: all units", "I can review Units 1–9 for the final exam.", [["Final Millionaire", "/final-millionaire/"], ["Final Corners", "/final-corners/"], ["Final Duel", "/final-duel/"], ["18 by 18: Target Match", "/target-match/"], ["Final Showdown", "/final-showdown/"], ["Final Vault", "/final-vault/"], ["Case Files", "/case-files/"]], "/lessons/day-45/"]];
-(()=>{ const el=document.getElementById("today"); if(!el) return;
-  const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4}, toD=s=>{const [m,d]=s.split(" ");return new Date(2027,MON[m],+d)};
-  let blk="a"; try{const s=localStorage.getItem("agenda-blk"); if(s==="a"||s==="b") blk=s;}catch(e){}
-  function draw(){ const now=new Date(); now.setHours(0,0,0,0);
-    let i=TODAY_ROWS.findIndex(r=>toD(r[blk==="a"?1:2])>=now);
-    const done=i<0; if(done) i=TODAY_ROWS.length-1;
-    const r=TODAY_ROWS[i], d=toD(r[blk==="a"?1:2]), isToday=d.getTime()===now.getTime();
-    const ds=d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
-    const when=done?"Semester complete · last class":isToday?"Today in class":"Next class · "+ds;
-    el.innerHTML=`<div class="top"><span class="when">${when} · Day ${r[0]} of 45 · ${esc(r[3])}</span>
-      <span class="blk" role="group" aria-label="Your blocks"><button data-b="a" aria-pressed="${blk==="a"}">Blocks 1 &amp; 3</button><button data-b="b" aria-pressed="${blk==="b"}">Blocks 5 &amp; 7</button></span></div>
-      <h2>${esc(r[4])}</h2><p class="tgt"><b>Target:</b> ${esc(r[5])}</p>
-      <div class="acts"><a href="${r[7]}">Today's lesson, slides &amp; notes →</a>${r[6].map(g=>`<a class="g" href="${g[1]}">🎮 ${esc(g[0])}</a>`).join("")}<a href="/daily-agenda/">Daily Agenda</a></div>`;
-    el.querySelectorAll(".blk button").forEach(b=>b.onclick=()=>{ blk=b.dataset.b; try{localStorage.setItem("agenda-blk",blk);}catch(e){} draw(); });
+function showCard(){
+  const flash=$('flash'); flash.classList.remove('flipped');
+  $('fcDone').hidden=true;
+  if(idx>=deck.length){
+    $('fcFront').textContent='Deck done'; $('fcBack').textContent='';
+    $('fcDone').hidden=false;
+    $('fcDone').textContent=`You knew ${known} of ${deck.length}. Shuffle and go again, or come back tomorrow (that’s Habit 2).`;
+    $('fcYes').disabled=$('fcNo').disabled=true;
+  } else {
+    setTimeout(()=>{ $('fcFront').textContent=deck[idx][1]; $('fcBack').textContent=deck[idx][2]; }, flash.classList.contains('flipped')?0:0);
+    $('fcYes').disabled=$('fcNo').disabled=true;
   }
-  draw(); })();
-(()=>{ const el=document.getElementById("newList"); if(el) el.textContent="Newest: "+NEWEST.map(u=>(GAMES.find(g=>g.url===u)||{}).name).filter(Boolean).join(", "); })();
-</script>
+  $('fcCount').textContent=`Card ${Math.min(idx+1,deck.length)} of ${deck.length} · knew ${known}`;
+  $('fcProg').style.width=(idx/deck.length*100)+'%';
+}
+$('flash').addEventListener('click',()=>{ if(idx>=deck.length) return; $('flash').classList.toggle('flipped'); $('fcYes').disabled=$('fcNo').disabled=false; });
+$('fcYes').addEventListener('click',()=>{known++;idx++;showCard();});
+$('fcNo').addEventListener('click',()=>{ deck.push(deck[idx]); idx++; showCard(); });
+$('fcShuffle').addEventListener('click',()=>{ buildDeck(); for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];} showCard(); });
+$('deckSel').addEventListener('change',buildDeck);
+buildDeck();
 
-</body></html>
+/* ---------- Study plan ---------- */
+function fmtDay(d){return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}
+function renderDays(){
+  const v=$('testDate').value; const box=$('days'); box.innerHTML='';
+  if(!v){ box.innerHTML='<div class="day" style="grid-column:1/-1">Pick a date to see your three 10-minute study days.</div>'; return; }
+  store.set('test',v);
+  const [y,m,d]=v.split('-').map(Number); const test=new Date(y,m-1,d);
+  const plan=[[6,'Study day 1','Flashcards + 3 mixed problems'],[3,'Study day 2','Redo the cards you missed'],[1,'Study day 3','Explain 1 idea out loud']];
+  plan.forEach(([back,t,what])=>{const dd=new Date(test);dd.setDate(dd.getDate()-back);
+    const el=document.createElement('div');el.className='day';el.innerHTML=`<b>${fmtDay(dd)}</b>${t}<br><span class="muted">${what}</span>`;box.appendChild(el);});
+  const el=document.createElement('div');el.className='day test';el.innerHTML=`<b>${fmtDay(test)}</b>Test day<br><span class="muted">You’re ready</span>`;box.appendChild(el);
+}
+$('testDate').value=store.get('test','');
+$('testDate').addEventListener('change',renderDays); renderDays();
+const checks=[...document.querySelectorAll('#checklist input')];
+const saved=store.get('checks',{});
+checks.forEach(c=>{c.checked=!!saved[c.id]; c.addEventListener('change',()=>{const s={};checks.forEach(x=>s[x.id]=x.checked);store.set('checks',s);countChecks();});});
+function countChecks(){const n=checks.filter(c=>c.checked).length;$('checkCount').textContent= n===5?'All 5 done. You studied like a pro.':`${n} of 5 done`;}
+countChecks();
+
+/* ---------- Mixed practice ---------- */
+const TOOLS = {
+  bud:{name:'Budget (50/30/20)', f:'needs 50% · wants 30% · save 20%'},
+  si:{name:'Simple interest', f:'I = P × r × t'},
+  ci:{name:'Compound interest', f:'A = P(1 + r)ᵗ'}
+};
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function makeProblem(){
+  const type=pick(['bud','si','ci']);
+  if(type==='bud'){
+    const net=pick([1200,1400,1600,1800,2000,2400]); const part=pick([['needs',.5],['wants',.3],['savings',.2]]);
+    return {type,q:`Jordan’s net pay is ${money0(net)} a month. Using the 50/30/20 rule, how much should go to ${part[0]}?`,
+      a:net*part[1], work:`${part[0]} = ${Math.round(part[1]*100)}% of ${money0(net)} = ${money0(net)} × ${part[1]} = ${money(net*part[1])}`};
+  }
+  const P=pick([500,800,1000,1500,2000,2500]); const r=pick([3,4,5,6,8]); const t=pick([2,3,4,5]);
+  if(type==='si'){
+    return {type,q:`Maya puts ${money0(P)} in an account that pays ${r}% simple interest a year. How much interest does she earn in ${t} years?`,
+      a:P*r/100*t, work:`I = P × r × t = ${money0(P)} × ${r/100} × ${t} = ${money(P*r/100*t)}`};
+  }
+  const A=Math.round(P*Math.pow(1+r/100,t)*100)/100;
+  return {type,q:`Luis invests ${money0(P)} at ${r}% interest compounded once a year. How much is in the account after ${t} years?`,
+    a:A, work:`A = P(1 + r)ᵗ = ${money0(P)} × (1 + ${r/100})^${t} = ${money0(P)} × ${Math.pow(1+r/100,t).toFixed(4)} ≈ ${money(A)}`};
+}
+let prob, mixN=0, right=0, tried=0, step1Done=false, step2Done=false;
+function newProblem(){
+  prob=makeProblem(); mixN++; step1Done=false; step2Done=false;
+  $('mixNum').textContent='Problem '+mixN; $('mixQ').textContent=prob.q;
+  $('mixF1').textContent=''; $('mixF1').className='feedback'; $('mixF2').textContent=''; $('mixF2').className='feedback';
+  $('mixStep2').hidden=true; $('mixWork').hidden=true; $('mixAns').value='';
+  const ch=$('mixChoices'); ch.innerHTML='';
+  Object.entries(TOOLS).forEach(([k,t])=>{
+    const b=document.createElement('button'); b.type='button'; b.className='choice'; b.innerHTML=`${t.name}<small>${t.f}</small>`;
+    b.addEventListener('click',()=>{
+      if(step1Done) return;
+      if(k===prob.type){ b.classList.add('right'); step1Done=true; $('mixF1').textContent='Yes. That’s the tool for this one.'; $('mixF1').className='feedback ok'; $('mixStep2').hidden=false; $('mixAns').focus({preventScroll:true}); }
+      else { b.classList.add('wrong'); $('mixF1').textContent='Not this one. Reread the question: is it a budget split, interest on the principal only, or interest on interest?'; $('mixF1').className='feedback no'; }
+    });
+    ch.appendChild(b);
+  });
+}
+$('mixForm').addEventListener('submit',e=>{
+  e.preventDefault(); if(step2Done) return;
+  const v=parseFloat($('mixAns').value.replace(/[$,\s]/g,''));
+  if(isNaN(v)){ $('mixF2').textContent='Type a number, like 1240.50'; $('mixF2').className='feedback no'; return; }
+  step2Done=true; tried++;
+  const ok=Math.abs(v-prob.a)<=0.05;
+  if(ok) right++;
+  $('mixF2').textContent= ok?`Correct: ${money(prob.a)}`:`Not quite. The answer is ${money(prob.a)}.`;
+  $('mixF2').className='feedback '+(ok?'ok':'no');
+  $('mixWork').hidden=false; $('mixWork').textContent=prob.work;
+  $('mixScore').textContent=`${right} / ${tried}`;
+});
+$('mixNext').addEventListener('click',newProblem);
+newProblem();
+
+/* ---------- Sentence starters + why reveals ---------- */
+const STARTERS=['A ___ is ___.','This matters because ___.','A real example is ___.','I’m stuck on ___.'];
+document.querySelectorAll('.starters').forEach(box=>{
+  const ta=$(box.dataset.for);
+  STARTERS.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='starter';b.textContent=s;
+    b.addEventListener('click',()=>{ta.value=(ta.value?ta.value.trimEnd()+' ':'')+s.replace(/___/g,'…').replace(/\.$/,'');ta.focus();ta.dispatchEvent(new Event('input'));});box.appendChild(b);});
+});
+['why1','why2','qText'].forEach(id=>{const ta=$(id);ta.value=store.get(id,'');ta.addEventListener('input',()=>store.set(id,ta.value));});
+document.querySelectorAll('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const r=$(b.dataset.reveal);r.hidden=!r.hidden;b.textContent=r.hidden?'Show me the numbers':'Hide the numbers';}));
+
+/* ---------- Budget builder ---------- */
+const GROUPS=[
+  {k:'needs',name:'Needs',tgt:50,items:[['Phone bill',45],['Gas and car insurance',180],['Food and lunches',150],['Help with family bills',100]]},
+  {k:'wants',name:'Wants',tgt:30,items:[['Eating out with friends',120],['Streaming and games',25],['Clothes',80],['Concerts and events',60]]},
+  {k:'save',name:'Savings',tgt:20,items:[['Emergency fund',150],['Car or college fund',100]]}
+];
+const savedBud=store.get('budget',null);
+if(savedBud&&Array.isArray(savedBud)) savedBud.forEach((g,gi)=>{if(GROUPS[gi]&&Array.isArray(g)) GROUPS[gi].items=g;});
+['wage','hours','keep'].forEach(id=>{const v=store.get(id,null); if(v!==null) $(id).value=v;});
+const gbox=$('groups');
+function renderGroups(){
+  gbox.innerHTML='';
+  GROUPS.forEach((g,gi)=>{
+    const wrap=document.createElement('div'); wrap.className='group';
+    wrap.innerHTML=`<h3><span class="dot" style="background:var(--${g.k})"></span>${g.name} <span class="muted num" style="font-weight:500;font-size:.85rem" id="sum-${g.k}"></span></h3>`;
+    g.items.forEach((it,ii)=>{
+      const row=document.createElement('div'); row.className='item';
+      row.innerHTML=`<input type="text" id="n-${gi}-${ii}" aria-label="${g.name} item name"><div class="money"><span>$</span><input id="v-${gi}-${ii}" inputmode="decimal" aria-label="${g.name} amount per month"></div>`;
+      row.querySelector('input[type=text]').value=it[0];
+      row.querySelector('.money input').value=it[1];
+      row.querySelector('input[type=text]').addEventListener('input',e=>{it[0]=e.target.value;saveBud();});
+      row.querySelector('.money input').addEventListener('input',e=>{it[1]=parseFloat(e.target.value.replace(/[$,]/g,''))||0;calc();saveBud();});
+      wrap.appendChild(row);
+    });
+    gbox.appendChild(wrap);
+  });
+}
+function saveBud(){store.set('budget',GROUPS.map(g=>g.items));}
+function arc(cx,cy,r,a0,a1){
+  if(a1-a0>=Math.PI*2-1e-6) return `M${cx-r},${cy}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0`;
+  const x0=cx+r*Math.sin(a0),y0=cy-r*Math.cos(a0),x1=cx+r*Math.sin(a1),y1=cy-r*Math.cos(a1);
+  return `M${cx},${cy}L${x0},${y0}A${r},${r} 0 ${a1-a0>Math.PI?1:0},1 ${x1},${y1}Z`;
+}
+function calc(){
+  const wage=+$('wage').value||0, hrs=+$('hours').value||0, keep=Math.min(100,Math.max(0,+$('keep').value||0));
+  ['wage','hours','keep'].forEach(id=>store.set(id,$(id).value));
+  const gross=wage*hrs*52/12, net=gross*keep/100;
+  $('gross').textContent=money0(gross); $('net').textContent=money0(net);
+  const sums=GROUPS.map(g=>g.items.reduce((s,it)=>s+(+it[1]||0),0));
+  GROUPS.forEach((g,i)=>$('sum-'+g.k).textContent='· '+money0(sums[i]));
+  const spent=sums.reduce((a,b)=>a+b,0), left=Math.max(0,net-spent);
+  const total=Math.max(net,spent)||1;
+  const slices=[...GROUPS.map((g,i)=>({c:`var(--${g.k})`,v:sums[i]})),{c:'var(--left)',v:left}];
+  let a=0, svg='';
+  slices.forEach(s=>{ if(s.v<=0) return; const a1=a+s.v/total*Math.PI*2; svg+=`<path d="${arc(110,110,100,a,a1)}" fill="${s.c}" stroke="var(--surface)" stroke-width="2"></path>`; a=a1; });
+  svg+=`<circle cx="110" cy="110" r="52" fill="var(--surface)"></circle><text x="110" y="104" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Inter,sans-serif">net pay</text><text x="110" y="124" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)" font-family="Inter,sans-serif">${money0(net)}</text>`;
+  $('pie').innerHTML=svg;
+  const lg=$('legend'); lg.innerHTML='';
+  GROUPS.forEach((g,i)=>{const pct=net?sums[i]/net*100:0;const d=document.createElement('div');
+    d.innerHTML=`<span class="dot" style="background:var(--${g.k})"></span><span>${g.name}</span><b class="num">${Math.round(pct)}%</b><span class="tgt num">goal ${g.tgt}%</span>`;lg.appendChild(d);});
+  const d=document.createElement('div');d.innerHTML=`<span class="dot" style="background:var(--left)"></span><span>Not yet planned</span><b class="num">${money0(left)}</b><span></span>`;lg.appendChild(d);
+  const v=$('verdict'); v.classList.toggle('over',spent>net+0.5);
+  if(spent>net+0.5) v.textContent=`You planned ${money0(spent-net)} more than you take home. Cut a want, or add hours.`;
+  else if(left>=1) v.textContent=`${money0(left)} is not planned yet. Give every dollar a job: savings is a good home for it.`;
+  else v.textContent='Every dollar has a job. Compare your slices to the 50/30/20 goals.';
+}
+['wage','hours','keep'].forEach(id=>$(id).addEventListener('input',calc));
+renderGroups(); calc();
+
+/* ---------- Question copy ---------- */
+$('qCopy').addEventListener('click',()=>{
+  const ta=$('qText'); const t=ta.value.trim();
+  if(!t){ $('qMsg').className='feedback no'; $('qMsg').textContent='Write your question first.'; return; }
+  const done=()=>{ $('qMsg').className='feedback ok'; $('qMsg').textContent='Copied. Paste it in a message to your teacher.'; };
+  const fallback=()=>{ ta.focus(); ta.select(); $('qMsg').className='feedback ok'; $('qMsg').textContent='Selected. Press Ctrl+C (or ⌘C) to copy.'; };
+  try{ navigator.clipboard.writeText(t).then(done,fallback); }catch(e){ fallback(); }
+});
+
+/* keyboard: space flips card when focused is default button behavior */
+})();
+</script>
+<script src="/translate.js" defer></script>
+</body>
+</html>
