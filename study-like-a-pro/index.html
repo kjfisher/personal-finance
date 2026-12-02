@@ -37,6 +37,7 @@
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+.snav{margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
 .wrap{max-width:980px;margin:0 auto}
@@ -179,8 +180,10 @@ input[type=date]{border:1.5px solid var(--line);border-radius:8px;padding:.45rem
 footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="/fm-nav.css">
 </head>
 <body>
+<nav class="snav" aria-label="Course menu"><a class="skip" href="#habits">Skip to content</a><ul><li><a href="/">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/start/">Start Here</a></li><li><a href="/study-like-a-pro/" aria-current="page">Study Like a Pro</a></li><li><a href="/readings/">Readings</a></li><li><a href="/cases/">Case Studies</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/review/">Final Review</a></li><li><a href="/careers/">Careers</a></li><li><a href="/resources/">Resources</a></li></ul></nav>
 
 <div class="wrap">
 <header class="hero">
