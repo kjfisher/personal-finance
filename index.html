@@ -156,8 +156,8 @@ function fmToast(t){let el=document.getElementById("fmToast");if(!el){el=documen
  el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),3800);}
 
 const GAMES=[
- {f:"cs", where:"solo", isNew:true, name:"Case Files", big:"CER", color:"--cs", unit:"Case Studies", tags:["Claim · Evidence · Reasoning", "Units 0–9"],
-  d:"Read a real money decision, decide if it's smart, then pick the strongest evidence and reasoning. Shows a model CER after each case.", url:"/case-files/"},
+ {f:"cs", where:"solo", isNew:true, name:"Case Files", big:"C+E", color:"--cs", unit:"Case Studies", tags:["Claim + Evidence practice", "Units 1–9"],
+  d:"Read a real money decision, decide if it's smart, then pick the strongest evidence and why it matters. Shows a model answer after each case.", url:"/case-files/"},
  {f:"fin", where:"solo", isNew:true, name:"18 by 18: Target Match", big:"18", color:"--fin", unit:"Final Exam - Units 1–9", tags:["Memory match", "Learning targets"],
   d:"Match each 18 by 18 target to its life rule, then spot which target a real money decision shows.", url:"/target-match/"},
  {f:"u0", where:"solo", isNew:true, name:"Growth on Growth", big:"2\u00d7", color:"--u0", unit:"Unit 0 - The Power of Compounding", tags:["18 by 18 #1", "Calculator"],

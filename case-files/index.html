@@ -148,11 +148,11 @@ let best=readBest();
 let pickU=new Set();
 function home(){
   stat.innerHTML="";best=readBest();const D=lvl==="ch"?CH:C;
-  app.innerHTML=`<section class="intro"><div class="eyebrow">Personal Finance · Case Studies · Claim, Evidence, Reasoning</div>
+  app.innerHTML=`<section class="intro"><div class="eyebrow">Personal Finance · Case Studies · Practice the Claim and Evidence boxes of Make the Call</div>
   <h2>Read the case. Make the call. Back it up.</h2>
   <div class="eyebrow">Choose your level</div>
-  <div class="lv"><button class="lvb" data-l="core" aria-pressed="${lvl==="core"}"><b>Core</b><span>Claim → pick the 2 strongest facts → reasoning.</span><small>${C.length} cases · 4 points each</small></button>
-  <button class="lvb" data-l="ch" aria-pressed="${lvl==="ch"}"><b>Challenge <span class="tag">level up</span></b><span>Claim → run the numbers → pick 3 of 7 facts (some are true but don't prove anything) → 4 close reasoning choices.</span><small>${CH.length} new cases · 6 points each</small></button></div>
+  <div class="lv"><button class="lvb" data-l="core" aria-pressed="${lvl==="core"}"><b>Core</b><span>Claim → pick the 2 strongest facts → why it matters.</span><small>${C.length} cases · 4 points each</small></button>
+  <button class="lvb" data-l="ch" aria-pressed="${lvl==="ch"}"><b>Challenge <span class="tag">level up</span></b><span>Claim → run the numbers → pick 3 of 7 facts (some are true but don't prove anything) → 4 close "why it matters" choices.</span><small>${CH.length} new cases · 6 points each</small></button></div>
   <div class="eyebrow">Choose units (none = all)</div>
   <div class="units">${Object.entries(UN).map(([k,v])=>{const n=D.filter(c=>c.u==k).length;return n?`<button class="btn" data-u="${k}" aria-pressed="${pickU.has(+k)}">${v}</button>`:""}).join("")}</div>
   <div class="row"><button class="btn go" id="g5">5 cases</button><button class="btn" id="gall">Every case</button></div>
@@ -204,7 +204,7 @@ function run(cases){
       app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.k===c.r)x.classList.add("right")});if(!ok)b.classList.add("wrong");
       if(ok){pts.r=1;score++}log.push([c,pts.c+pts.e+pts.r+(pts.n||0)]);
       const strong=c.ev.filter(e=>e[1]).map(e=>e[0]);
-      document.getElementById("fb").innerHTML=`<div class="model"><div class="eyebrow">Model CER</div><p><b>Claim:</b> ${esc(c.n.split(",")[0])}'s plan is ${c.smart?"smart":"not smart"}.</p><p><b>Evidence:</b> ${strong.map(esc).join(" ")}</p><p><b>Reasoning:</b> ${esc(c.re[c.r])}</p></div>
+      document.getElementById("fb").innerHTML=`<div class="model"><div class="eyebrow">Model answer</div><p><b>Claim:</b> ${esc(c.n.split(",")[0])}'s plan is ${c.smart?"smart":"not smart"}.</p><p><b>Evidence:</b> ${strong.map(esc).join(" ")}</p><p><b>Why it matters:</b> ${esc(c.re[c.r])}</p></div>
       <div class="row" style="margin-top:12px"><button class="btn go" id="nx">${i+1<cases.length?"Next case":"See results"}</button></div>`;
       stat.querySelector("span:nth-child(2) b").textContent=score;const nx=document.getElementById("nx");nx.focus();nx.onclick=()=>{i++;i<cases.length?claim():done()}})};
   const fb=(h,t,next)=>{document.getElementById("fb").innerHTML=`<div class="fb"><b>${h}</b> ${t}</div><div class="row" style="margin-top:12px"><button class="btn go" id="nx">Next step</button></div>`;
@@ -213,9 +213,9 @@ function run(cases){
     let prev=0;try{prev=parseInt((localStorage.getItem(BK())||"0").split("(")[1])||0}catch(e){}
     if(pct>=prev){best=txt;try{localStorage.setItem(BK(),txt)}catch(e){}}
     FMP.stamp(lvl==="ch"?"case-files-challenge":"case-files",pct);
-    if(cases.length>=5&&pct>=80)FMP.badge(lvl==="ch"?"case-closer":"cer-pro",lvl==="ch"?"Case Closer":"CER Pro");
+    if(cases.length>=5&&pct>=80)FMP.badge(lvl==="ch"?"case-closer":"cer-pro",lvl==="ch"?"Case Closer":"Evidence Pro");
     stat.innerHTML=`<button class="btn" id="q">Menu</button>`;document.getElementById("q").onclick=home;
-    app.innerHTML=`<section class="intro end"><div class="eyebrow">Case Files · results</div><div class="big">${score}/${max}</div><p>${pct>=90?"Ready for any CER on the quiz.":pct>=70?"Solid. Review the cases below that cost you points.":"Keep practicing: the strongest evidence names a course concept AND what it does."}</p>
+    app.innerHTML=`<section class="intro end"><div class="eyebrow">Case Files · results</div><div class="big">${score}/${max}</div><p>${pct>=90?"Ready for any Make the Call case.":pct>=70?"Solid. Review the cases below that cost you points.":"Keep practicing: the strongest evidence names a course concept AND what it does."}</p>
     <div class="list">${log.map(([c,p])=>`<div><b>${esc(c.t)} · ${p}/${c.num?6:4}</b>${UN[c.u]}</div>`).join("")}</div>
     <div class="row"><button class="btn go" id="a">New cases</button><button class="btn" id="b">Menu</button></div></section>`;
     document.getElementById("a").onclick=()=>run(shuffle((lvl==="ch"?CH:C).filter(c=>!pickU.size||pickU.has(c.u))).slice(0,5));document.getElementById("b").onclick=home};
