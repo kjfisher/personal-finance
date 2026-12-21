@@ -111,15 +111,26 @@ html.translated-ltr body,html.translated-rtl body,body{top:0!important}
       var sp = document.createElement('div'); sp.className = 'fmt-space'; sp.setAttribute('aria-hidden', 'true');
       document.body.appendChild(sp);
     }
-    // Keep clear of the slide controls bar on slide decks
+    place();
+    setTimeout(place, 400);
+    addEventListener('resize', place);
+  }
+  // Stack above anything else parked in the bottom-right corner:
+  // the slide controls bar on slide decks and the Hints button on games.
+  function place() {
+    var lift = 0;
     var ctl = document.querySelector('nav.ctl');
     if (ctl) {
       var r = ctl.getBoundingClientRect();
-      if (r.height && r.bottom > innerHeight - 80 && r.right > innerWidth - 220) {
-        var lift = Math.round(innerHeight - r.top + 10) + 'px';
-        btn.style.bottom = lift; panel.style.bottom = 'calc(' + lift + ' + 56px)';
-      }
+      if (r.height && r.bottom > innerHeight - 80 && r.right > innerWidth - 220) lift = Math.max(lift, Math.round(innerHeight - r.top + 10));
     }
+    var hint = document.querySelector('.fmhint-btn');
+    if (hint && getComputedStyle(hint).display !== 'none') {
+      var h = hint.getBoundingClientRect();
+      if (h.height && h.right > innerWidth - 220) lift = Math.max(lift, Math.round(innerHeight - h.top + 10));
+    }
+    btn.style.bottom = lift ? lift + 'px' : '';
+    panel.style.bottom = lift ? 'calc(' + lift + 'px + 56px)' : '';
   }
   // Hide on full-screen slides so it isn't projected
   document.addEventListener('fullscreenchange', function () {
