@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Part B Practice</title>
+<title>Chain Reaction · Part B Practice</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-/* Part B Practice: the four multi-step problems from the final exam, with new numbers every time.
+/* Chain Reaction (Part B practice; page stays at /part-b/): the four multi-step problems from the final exam, with new numbers every time.
    Left: the scenario card. Right: four chained steps (each answer feeds the next), checked like the exam:
    1 point first try, ½ point second try, follow-through credit for the right method on your own earlier answer.
    Hints follow /fm-hints.js (after a miss by default). Print makes a paper version + key with the same numbers. */
@@ -112,7 +112,7 @@ body { background:var(--bg); color:var(--ink); font-family:var(--body); font-siz
 @media (prefers-reduced-motion: reduce) { .progress i { transition:none; } }
 </style>
 
-<header class="bar"><div class="inner"><h1>Part B <span>Practice</span></h1><div class="stats" id="stats"></div></div></header>
+<header class="bar"><div class="inner"><h1>Chain <span>Reaction</span></h1><div class="stats" id="stats"></div></div></header>
 <div class="wrap" id="root"></div>
 <div id="print"></div>
 
@@ -233,7 +233,7 @@ function stats(){ const el=$("stats");
 function intro(){
   G=null; stats();
   $("root").innerHTML=`<div class="panel">
-    <div class="eyebrow">Final exam Part B · new numbers every time</div>
+    <div class="eyebrow">Chain Reaction · practice for Part B of the final · new numbers every time</div>
     <h2>Four steps. Each answer feeds the next.</h2>
     <p>These are the same multi-step problems as Part B of the final. Show your work on paper, then type each answer. <b>1 point</b> on the first try, <b>½ point</b> on the second. If an earlier answer was wrong but you use it the right way, you still get the point. That's follow-through, just like the exam.</p>
     <p class="note">Hints (the gray formula under a step) show after a miss. Change that with the hint button. Use a calculator and round money to the cent.</p>
@@ -304,7 +304,7 @@ function end(){
   const rows=Object.keys(SKILL).filter(k=>G.by[k]).map(k=>{ const [a,t]=G.by[k], p=a/t;
     return `<div class="skill"><b>${SKILL[k]}</b><span class="v">${a} of ${t} first try</span>${p>=.8?`<span class="pill g">Got it</span>`:p>=.5?`<span class="pill a">Almost</span>`:`<span class="pill r">Practice this</span>`}</div>`; }).join("");
   $("root").innerHTML=`<div class="panel">
-    <div class="eyebrow">${max===16?"Part B complete":"Problem complete"}</div>
+    <div class="eyebrow">${max===16?"Chain Reaction complete":"Problem complete"}</div>
     <div class="big">${G.score} <span style="font-size:.45em;color:var(--muted)">/ ${max}</span></div>
     ${max===16?`<p>On the final, Part B was 16 of the 28 points in Part 1.</p>`:""}
     <div class="skills">${rows}</div>
