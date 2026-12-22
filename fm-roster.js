@@ -1,11 +1,11 @@
-/* Future Millionaires Arcade: class roster for scenario names (first name + last initial only).
+/* Future Millionaires Arcade: Semester 2 (Jan 2027) class roster for scenario names (first name + last initial only).
    Games call fmNames(n) to get n different random names. To change the roster each semester,
    replace the list below. Nothing is saved or sent anywhere. */
 window.FM_ROSTER = [
- /* Block 1 */ "Jennifer B","Maria C","Bri C","Datkaiym E","Edwin E","Jasmine F","Michelle G","Alejandro G","Skylar L","Andy M","Ellie M","Tola M","Brandon N","Abi R","Valentina R","Angelleana S","Mason S","Sofia S","Ari V","Vivianne W","Nick W",
- /* Block 3 */ "Arsen B","Alanis B","Jimena C","Chris C","Georgi D","Erika E","Billy H","Nery H","Zach H","Russell H","Ole H","Rodrigo H","Magda K","Angel L","Nick M","Oscar M","Angelina M","Tatiana N","Kenia N","Alan O","Filip O","Lax P","Anna P","Dridri R","Jose R","Adrian S","Melissa S","Bella S","Alexis T",
- /* Block 5 */ "Nicole A","Aliyah A","Julia A","Angel C","Jayden C","Judi E","Daniel F","Abby G","Joshua H","Kaylee H","Ethan K","Ben L","Pierre M","Keisha M","Alex M","Uriel M","Bart M","Dean N","JP P","Jacqueline R","Axel R","Emily S","Deisy S","Marcello S","Alan S","Brianna S","Sihareach T","Sydney T","Abigail V",
- /* Block 7 */ "Nick C","Jodi E","Yolanda E","Angel F","Ciara G","Omar G","Axel G","Yarely G","Noah J","Nicole K","Anette K","Sawyer L","Luisa L","Erik L","Arthur M","David M","Luz P","Alex P","Sam P","Giana R","Nestor R","Max R","Kayne T","Ava T","Haile T","Anthony V","Eli W","Stepan Z","Joey E"
+ /* Block 1 */ "Miranda B","Brianna C","Anny C","Giovanni C","John Vincent D","Jacob D","Noah D","Kristopher F","Angelique F","Ronald F","Miguel G","Andre I","Jacob K","Arya L","William L","Giancarlo L","Marco M","Stephanie M","Brandon M","Laisha M","Nadia N","Erik S","Alexander S","Gianna T","Vanessaruby V","Jacob Z",
+ /* Block 3 */ "Kyrie Joy B","Travis B","Amy G","Nathan H","Joseph H","Daria K","Destiny M","Luis M","Isabella M","Louay M","Tyler M","Magdalena P","Fernando R","Denis R","Kaylee R","Yanuell R","Daria S","Eric S","Stavroula S","Nathan S","Kylie T","Alysson T","Nathan T","John V","Aiden W","Antonio W","Jadaeh W","Diego Z",
+ /* Block 5 */ "Anthony A","Kyle B","Lucas B","Hannah C","Aiden D","Stella D","Amelia F","Daniel G","John G","Litzy J","Michael K","Makenna K","Kellen M","Vidal M","Dylan M","Gabriel N","Yaani P","Kevin P","Dillon R","Ariana R","Joshua R","Nicholas S","Enrique S","Emma S","Markus S","Ethan S","Daniel S","Alexander T","Brooklyn W","Dylan Y",
+ /* Block 7 */ "Juaquin A","Andrea A","Arten B","Mia B","Parker B","Ivan C","Johann C","Jonathan E","Kristal G","Karen H","Zofia J","Alia J","Cayleb K","Samuel K","Maksym K","Kristian M","Karol M","Amina N","Nathan O","Crystal O","Pratham P","Shaurya P","Aymar R","Nicole S","Maria S","Andrew S","Luke T","Brian T","Sherleen V"
 ];
 window.fmNames = function (n, fallback) {
   var r = (window.FM_ROSTER || []).slice(), out = [];
@@ -17,8 +17,8 @@ window.fmNames = function (n, fallback) {
    (in place) with a different random roster name. Returns the {old: new} map. */
 /* Names used with he/she wording get a student with a typically matching first name (FM_F / FM_M).
    Edit these two lists if a student's name is in the wrong one. */
-window.FM_F = ["Jennifer","Maria","Bri","Jasmine","Michelle","Ellie","Valentina","Angelleana","Sofia","Vivianne","Alanis","Jimena","Erika","Magda","Angelina","Tatiana","Kenia","Anna","Melissa","Bella","Nicole","Aliyah","Julia","Judi","Abby","Kaylee","Keisha","Jacqueline","Emily","Deisy","Brianna","Abigail","Jodi","Yolanda","Ciara","Yarely","Anette","Luisa","Luz","Giana","Ava"];
-window.FM_M = ["Edwin","Alejandro","Andy","Brandon","Mason","Nick","Arsen","Georgi","Billy","Zach","Russell","Ole","Rodrigo","Oscar","Alan","Filip","Jose","Adrian","Daniel","Joshua","Ethan","Ben","Pierre","Uriel","Bart","Dean","Axel","Marcello","Omar","Noah","Erik","Arthur","David","Nestor","Max","Kayne","Anthony","Eli","Stepan"];
+window.FM_F = ["Alia", "Alysson", "Amelia", "Amina", "Amy", "Andrea", "Angelique", "Anny", "Ariana", "Arya", "Aymar", "Brianna", "Brooklyn", "Crystal", "Daria", "Destiny", "Emma", "Gianna", "Hannah", "Isabella", "Jadaeh", "Karen", "Kaylee", "Kristal", "Kylie", "Kyrie", "Laisha", "Litzy", "Magdalena", "Makenna", "Maria", "Mia", "Miranda", "Nadia", "Nicole", "Sherleen", "Stavroula", "Stella", "Stephanie", "Vanessaruby", "Yaani", "Zofia"];
+window.FM_M = ["Aiden", "Alexander", "Andre", "Andrew", "Anthony", "Antonio", "Arten", "Brandon", "Brian", "Cayleb", "Daniel", "Denis", "Diego", "Dillon", "Dylan", "Enrique", "Eric", "Erik", "Ethan", "Fernando", "Gabriel", "Giancarlo", "Giovanni", "Ivan", "Jacob", "Johann", "John", "Jonathan", "Joseph", "Joshua", "Juaquin", "Karol", "Kellen", "Kevin", "Kristian", "Kristopher", "Kyle", "Louay", "Lucas", "Luis", "Luke", "Maksym", "Marco", "Markus", "Michael", "Miguel", "Nathan", "Nicholas", "Noah", "Parker", "Pratham", "Ronald", "Samuel", "Shaurya", "Travis", "Tyler", "Vidal", "William", "Yanuell"];
 window.__fmMap = window.__fmMap || {}; window.__fmUsed = window.__fmUsed || {};
 function fmTake(g) {
   var r = (window.FM_ROSTER || []).filter(function (n) { if (window.__fmUsed[n]) return false; if (!g) return true; var f = n.split(' ')[0]; return (g === 'f' ? window.FM_F : window.FM_M).indexOf(f) >= 0; });

@@ -45,7 +45,7 @@ td.n { text-align: right; font-family: var(--mono); white-space: nowrap; }
       <p style="margin:0">You're the financial advisor. Open a client's file, find their monthly take-home pay and what's left over, put fixes in the <b>advising order</b>, then handle a surprise Life Event. Every answer needs a number. You get two tries on each.</p>
       <div class="model"><div><b>The advising order</b>1. Stop the bleeding (fees, payday loans, high-interest debt) → 2. A starter cushion (~$1,000 in an FDIC-insured HYSA) → 3. Free money (the full match) → 4. Bigger goals</div></div>
       <label class="nm" for="player">Advisor name(s)
-        <input type="text" id="player" maxlength="40" placeholder="e.g. Jordan M. & Ava T." autocomplete="off"></label>
+        <input type="text" id="player" maxlength="40" placeholder="e.g. Samuel K. & Zofia J." autocomplete="off"></label>
     </div>
     <h2 style="font-size:20px">Choose a client</h2>
     <div class="clients" id="clients"></div>
@@ -104,19 +104,19 @@ const CLIENTS = [
            costQ: { q: "How much of the $2,800 bill does Andre pay?", pre: "$", post: "", a: 1360, tol: .01, steps: ["Deductible: $1,000", "20% of the rest: ($2,800 − $1,000) × 0.20 = $360", "Total: <b>$1,360</b>"], hint: "Deductible first, then 20% of what's left." },
            months: 1.8, monthsSteps: ["$1,360 ÷ $747 a month = 1.82 → <b>about 1.8 months</b>"],
            protect: [["His $2,000 emergency fund and his health insurance", true, "He can pay it today without debt, and insurance cut a $2,800 bill to $1,360."], ["Skipping health insurance to save the premium", false, "He'd owe all $2,800."], ["Putting it on a credit card and paying the minimum", false, "Turns a one-time bill into months of interest."]] } },
-{ id: "keisha", name: "Keisha M.", age: 21, job: "Part-time retail + college student", blurb: "Paid every 2 weeks. Spending more than she earns, a payday loan and a maxed-out card.",
+{ id: "keisha", name: "Laisha M.", age: 21, job: "Part-time retail + college student", blurb: "Paid every 2 weeks. Spending more than she earns, a payday loan and a maxed-out card.",
   pay: { per: 720, freq: "every 2 weeks", mult: "× 26 ÷ 12", monthly: 1560 },
   bills: [["Rent (her share)", 650, "mo", 650], ["Phone", 60, "mo", 60], ["Groceries", 65, "wk", 281.67], ["Car insurance", 120, "mo", 120], ["Gas", 40, "wk", 173.33],
           ["Subscriptions", 40, "mo", 40], ["Eating out", 180, "mo", 180], ["Payday loan fees", 90, "mo", 90], ["Credit card minimum", 35, "mo", 35]],
   spend: 1630, left: -70,
   accounts: [["Credit card", "$900 balance · $1,000 limit · 29% APR"], ["Payday loan", "Rolls over every month for a $90 fee"], ["Savings", "$0"], ["College", "Hasn't filed the FAFSA"]],
   checks: [
-    { q: "What is Keisha's credit utilization?", pre: "", post: "%", a: 90, tol: .5, steps: ["$900 ÷ $1,000 × 100 = <b>90%</b>", "Way over the 30% guideline"], hint: "Balance ÷ limit × 100." },
+    { q: "What is Laisha's credit utilization?", pre: "", post: "%", a: 90, tol: .5, steps: ["$900 ÷ $1,000 × 100 = <b>90%</b>", "Way over the 30% guideline"], hint: "Balance ÷ limit × 100." },
     { q: "How much interest will her card charge this month? (APR ÷ 12)", pre: "$", post: "", a: 21.75, tol: .02, steps: ["$900 × 0.29 ÷ 12 = <b>$21.75</b>"], hint: "Balance × APR ÷ 12." }],
   order: ["Pay off the payday loan and stop taking new ones", "Build a $1,000 starter cushion in an FDIC-insured HYSA", "File the FAFSA for free grant money", "Save for a replacement car"],
-  fix: { q: "Keisha uses her $200 birthday money to pay off the payday loan (no more $90 fees) and cuts eating out from $180 to $80. How much is left over each month now?", a: 120, tol: .05,
+  fix: { q: "Laisha uses her $200 birthday money to pay off the payday loan (no more $90 fees) and cuts eating out from $180 to $80. How much is left over each month now?", a: 120, tol: .05,
          steps: ["Payday fees: +$90", "Eating out: $180 − $80 = +$100", "−$70 + $90 + $100 = <b>$120</b>"], hint: "Start at −$70 (the shortfall), then add each saving." },
-  event: { title: "Laptop crash", text: "Keisha's laptop dies during finals week. A basic replacement costs <b>$600</b>.", cost: 600, costQ: null,
+  event: { title: "Laptop crash", text: "Laisha's laptop dies during finals week. A basic replacement costs <b>$600</b>.", cost: 600, costQ: null,
            months: 5, monthsSteps: ["$600 ÷ $120 a month = <b>5 months</b>"],
            protect: [["An emergency fund, even a small starter one", true, "Even $600 saved means no new debt."], ["Another payday loan", false, "That's the bleeding she just stopped. Fees of 300%+ APR."], ["Raising her credit limit", false, "Just more room for 29% debt."]] } }
 ];
