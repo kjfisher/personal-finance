@@ -66,7 +66,7 @@ label.f small { font-weight:400; color:var(--muted); }
 <header class="hero"><div class="inner">
   <div class="eyebrow">Unit 10 · Final Case Study</div>
   <h1>Life at <span>22</span></h1>
-  <p>Build the monthly money plan for your career. Your paycheck, rent, car, saving and fun all come from what you learned this semester. Everything updates as you type. Your plan saves on this iPad only. Screenshot the money map for your project.</p>
+  <p>Build the monthly money plan for your career. Your paycheck, rent, car, saving and fun all come from what you learned this semester. Everything updates as you type. Your plan saves on this iPad only. When your plan is ready, make your report at the bottom.</p>
 </div></header>
 
 <div class="wrap">
@@ -109,7 +109,9 @@ label.f small { font-weight:400; color:var(--muted); }
   </div>
   <aside class="map" id="map" aria-live="polite"></aside>
 </div>
+<div style="max-width:1240px;margin:0 auto;padding:0 max(16px, env(safe-area-inset-right, 0px)) 96px max(16px, env(safe-area-inset-left, 0px))"><div id="rpt"></div></div>
 
+<script src="/fm-report.js"></script>
 <script>
 const IDS=["job","sal","city","k401","med","life","rent","util","rins","food","phone","carp","cari","gas","loan","ef","roth","fun","subs","shop","give"];
 const SAMPLE={job:"Accountant",sal:"65000",city:"Arlington Heights, IL",k401:"5",med:"150",life:"10",rent:"1150",util:"140",rins:"15",food:"350",phone:"65",carp:"310",cari:"130",gas:"110",loan:"180",ef:"200",roth:"150",fun:"250",subs:"30",shop:"100",give:"25"};
@@ -154,7 +156,7 @@ function draw(){
      <tr class="t"><td>${c.left>=0?"Left over":"Short"}</td><td>${fmt(c.left)}</td></tr></table></div>
    <div class="card"><h3>Checkup</h3><div class="flags">${flags.map(f=>`<div class="flag ${f[0]}">${f[1]}</div>`).join("")}</div></div>
    <div class="card"><h3>For your project write-up</h3><p class="sum">As a ${esc(job.toLowerCase())} earning ${fmt(c.sal)} a year, I take home ${fmt(c.net)} a month. I spend ${Math.round(pct(c.N))}% on needs, ${Math.round(pct(c.W))}% on wants and save ${Math.round(pct(c.S))}%, plus ${fmt(r2(c.k+c.match))} a month going into my 401(k) with my company's match.</p>
-     <p class="note">Screenshot this panel and the cards above for your final project.</p></div>`;
+     <p class="note">Your report at the bottom of the page collects these numbers for you.</p></div>`;
 }
 function save(){ try{ const o={}; IDS.forEach(id=>o[id]=$(id).value); localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
 function fill(o){ IDS.forEach(id=>{ if(o[id]!=null) $(id).value=o[id]; else if($(id).tagName!=="SELECT") $(id).value=""; }); draw(); }
@@ -163,6 +165,13 @@ $("sample").onclick=()=>{ fill(SAMPLE); save(); };
 $("clear").onclick=()=>{ fill({k401:"0",med:"0",life:"0"}); save(); };
 let stored=null; try{ stored=JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){}
 fill(stored||SAMPLE);
+const RPT=FMReport.mount($("rpt"),{slug:"life-at-22",title:"Life at 22",unit:"Unit 10 · Final Case Study",
+  prompt:"Is this a smart money plan for your career? Use your numbers to defend it, and name one thing you would change.",
+  words:["take-home pay","needs","wants","savings","emergency fund","match"],
+  frames:{claim:"My plan is ___. What's smart: ___. What's not: ___.",calc:"$___ ÷ $___ = ___% of my take-home pay",evid:"This number shows ___. Another fact from my plan: ___.",adv:"I should ___ because ___."},
+  lines:()=>{const c=calc(),pc=x=>c.net>0?" ("+Math.round(x/c.net*100)+"%)":"";if(!c.sal)return [["Career",$("job").value]];
+    return [["Career",$("job").value],["Where I live",$("city").value],["Yearly salary",fmt(c.sal)],["Gross monthly pay",fmt(c.g)],["Take-home pay",fmt(c.net)],["401(k)",c.kp+"%, company adds "+fmt(c.match)+" a month"]].concat([c.needs,c.wants,c.saves].flatMap(o=>Object.entries(o).filter(x=>x[1]).map(x=>[x[0],fmt(x[1])])),[["Needs total",fmt(c.N)+pc(c.N)],["Wants total",fmt(c.W)+pc(c.W)],["Savings total",fmt(c.S)+pc(c.S)],[c.left>=0?"Left over":"Over budget by",fmt(Math.abs(c.left))]]);}});
+["input","click"].forEach(t=>document.addEventListener(t,()=>setTimeout(RPT.sync,0)));
 </script>
 
 <script src="/fm-home.js" defer></script>

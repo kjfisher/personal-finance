@@ -63,6 +63,7 @@ td.n { text-align: right; font-family: var(--mono); white-space: nowrap; }
   <section id="memo" hidden class="stack" style="margin-top:16px"></section>
 </div>
 
+<script src="/fm-report.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -246,12 +247,15 @@ function memo() {
       <dt>Life Event</dt><dd>${esc(c.event.title)}: ${usd(c.event.cost)} = ${c.event.months} months of left-over money</dd>
     </dl>
     <div><b>Advising order</b><ol style="margin:4px 0 0">${c.order.map(t => `<li>${esc(t)}</li>`).join("")}</ol></div>
-    <label class="nm" for="top">Your #1 move for ${esc(c.name.split(" ")[0])}, and the number that proves it
-      <textarea id="top" placeholder="e.g. Turn off overdraft coverage: that saves $70 a month, $840 a year."></textarea></label>
-    <div class="row"><span class="muted" id="topChk">Needs a number.</span></div>
-    <div class="row"><button class="btn" onclick="window.print()">Print / save PDF</button><button class="btn primary" id="again">Try another client</button></div></div>`;
-  $("top").oninput = () => { const t = $("top").value; $("topChk").textContent = /\d/.test(t) ? "✓ Backed by a number. That's real advice." : "Needs a number."; $("topChk").style.color = /\d/.test(t) ? "var(--good)" : ""; };
-  $("again").onclick = () => $("leave").click();
+    <div id="rpt"></div>
+    <div class="row"><button class="btn primary" id="again">Try another client</button></div></div>`;
+  const first = c.name.split(" ")[0], st = { pts: S.pts, max: S.max };
+  FMReport.mount($("rpt"), { slug: "client-file-" + c.id, name: name, title: "Client File: " + c.name, unit: "Unit 10 · Final Case Study practice",
+    prompt: `Write your advisor memo: what is ${first}'s #1 money move, and what number proves it?`,
+    words: ["take-home pay", "interest", "emergency fund", "HYSA", "match", "budget"],
+    frames: { claim: first + "'s #1 move is ___. What's going well: ___. What's not: ___.", calc: "$___ × 12 = $___ a year", evid: "This number shows ___. Another fact from the file: ___.", adv: first + " should ___ because ___." },
+    lines: () => [["Client", `${c.name}, ${c.age}, ${c.job}`], ["Score on the numbers", `${st.pts} of ${st.max}`], ["Monthly take-home", usd2(c.pay.monthly)], ["Monthly spending", usd2(c.spend)], [c.left < 0 ? "Shortfall" : "Left over", usd2(c.left)], ["After the fix", usd2(c.fix.a) + " a month"], ["Life Event", `${c.event.title}: ${usd(c.event.cost)}`]].concat(c.order.map((t, i) => ["Advising order " + (i + 1), t])) });
+  $("again").onclick = () => { FMReport.unmount(); $("leave").click(); };
   window.scrollTo(0, 0);
 }
 </script>

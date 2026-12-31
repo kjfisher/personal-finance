@@ -57,6 +57,7 @@ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)} td.n
 <body><header class="top"><div class="in"><div><div class="eyebrow">Unit 10 · Final Review · Solo</div><h1>Life Happens</h1></div>
 <nav><a href="/passport/">My Passport</a><a href="/">Arcade</a></nav></div></header>
 <main id="app" aria-live="polite"></main>
+<script src="/fm-report.js"></script>
 <script>
 const FMP=(()=>{const K="fm-passport";
  function get(){try{const p=JSON.parse(localStorage.getItem(K));if(p&&p.s&&p.b)return p;}catch(e){}return {s:{},b:{},x:{}};}
@@ -281,8 +282,14 @@ function render(){
        <p>At 7%, the ${m0(S.k401)} in your 401(k) doubles about every 10 years: about <b>${m0(S.k401*16)}</b> by age 62 even if you never add another dollar.</p>`)+
       panel(`<h2>Your year, month by month</h2><div class="tw"><table><thead><tr><th>Month</th><th>What happened</th><th>You chose</th></tr></thead><tbody>${S.log.map(l=>`<tr><td>${l.m}</td><td><b>${esc(l.t)}</b><br><small>${esc(l.unit)}</small></td><td>${esc(l.c)}<br><small>${esc(l.x)}</small></td></tr>`).join("")}</tbody></table></div>
        <div class="row"><button class="btn primary" id="again">Live another year (new surprises)</button><button class="btn" id="same">Same setup, new surprises</button></div>`);
-    $("again").onclick=()=>{S=fresh();S.step="job";render();window.scrollTo(0,0);};
-    $("same").onclick=()=>{const keep={job:S.job,sal:JOBS.find(j=>j.id===S.job).sal,house:S.house,ride:S.ride,liabOnly:S.liabOnly,plan:S.plan,k:S.k,renters:S.renters,save:S.save};S=Object.assign(fresh(),keep,{step:"budget"});render();window.scrollTo(0,0);};
+    a.insertAdjacentHTML("beforeend",'<div id="rpt"></div>');
+    { const E=S,job=JOBS.find(j=>j.id===E.job); FMReport.mount($("rpt"),{slug:"life-happens",fresh:true,title:"Life Happens",unit:"Unit 10 · Final Review",
+      prompt:"Was your year at 22 a financial success? Pick the one choice that helped or hurt you most, and use your numbers to prove it.",
+      words:["emergency fund","credit card","interest","insurance","match","net worth"],
+      frames:{claim:"My year was ___. What was smart: ___. What wasn't: ___.",calc:"$___ − $___ = $___",evid:"This number shows ___. Another fact from my year: ___.",adv:"Next time I should ___ because ___."},
+      lines:()=>[["Career",job.name+", "+m0(job.sal)+" to start"],["Home and ride",HOUSE.find(x=>x.id===E.house).name+"; "+RIDE.find(x=>x.id===E.ride).name],["Net worth",m0(nw)],["Stars",stars+" of 4"],["Emergency fund",m0(E.ef)+" (goal "+m0(goalEf)+")"],["Credit card owed",m0(E.card)],["Credit score",String(Math.round(E.score))],["401(k)",m0(E.k401)+", saving "+E.k+"%"]].concat(E.log.map(l=>[l.m+": "+l.t,l.c]))}); }
+    $("again").onclick=()=>{FMReport.unmount();S=fresh();S.step="job";render();window.scrollTo(0,0);};
+    $("same").onclick=()=>{FMReport.unmount();const keep={job:S.job,sal:JOBS.find(j=>j.id===S.job).sal,house:S.house,ride:S.ride,liabOnly:S.liabOnly,plan:S.plan,k:S.k,renters:S.renters,save:S.save};S=Object.assign(fresh(),keep,{step:"budget"});render();window.scrollTo(0,0);};
   }
 }
 S=fresh(); render();
