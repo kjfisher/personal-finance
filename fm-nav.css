@@ -12,4 +12,6 @@
 .snav a:focus-visible{outline:3px solid var(--sn-hi);outline-offset:-3px}
 .snav .skip{position:absolute;left:-999px;top:0;background:var(--sn-hi);color:#14213D;padding:8px 12px;border-radius:0 0 8px 0;opacity:1}
 .snav .skip:focus{left:0}
+/* 12/30/2026: Careers is hidden from the menu. The page still works at /careers/. Delete the next line to bring it back. */
+.snav a[href="/careers/"]{display:none}
 @media print{.snav{display:none}}
